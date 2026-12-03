@@ -15,7 +15,7 @@ import PrintButton from "./PrintButton";
 // Chrome uses the page title as the default file name when saving to PDF.
 export const metadata: Metadata = {
     title: "Abdullah Al Fahad - Resume",
-    description: "Resume of Abdullah Al Fahad, Senior Frontend Engineer.",
+    description: "Resume of Abdullah Al Fahad, Senior Software Engineer.",
 };
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -50,7 +50,7 @@ interface FreelanceProject {
 // ─── Data: header ─────────────────────────────────────────────────────────────
 const person = {
     name: "Abdullah Al Fahad",
-    title: "Senior Frontend Engineer",
+    title: "Senior Software Engineer",
     location: "Dhaka, Bangladesh",
     phone: { label: "+880 1738-916935", href: "tel:+8801738916935" },
     email: "abdullahalfahad.bd@gmail.com",
@@ -64,25 +64,29 @@ const links = [
 ];
 
 const summary =
-    "Senior Frontend Engineer with 8+ years shipping production React, Next.js, Vue, and Nuxt apps " +
-    "for teams in Japan, the US, and Bangladesh. Specializes in AI-driven interfaces with streaming " +
-    "LLM UX, Web3, real-time features (WebRTC, WebSocket), and accessible, WCAG-compliant UI. Led a " +
-    "full platform rewrite, mentored junior engineers, and publishes open source, including npm " +
-    "packages and OwnDesk, an end-to-end encrypted remote desktop.";
+    "Senior Software Engineer with 8+ years building production web apps for teams in Japan, the US, " +
+    "and Bangladesh. Frontend specialist (React, Next.js, Vue, Nuxt) integrating Laravel, Django, Go, " +
+    "and GraphQL backends, with depth in AI interfaces (streaming LLM UX), Web3, real-time features " +
+    "(WebRTC, WebSocket), and WCAG accessibility. Led a full platform rewrite, mentored junior " +
+    "engineers, and builds open source in TypeScript, Swift, and Kotlin.";
 
 // ─── Data: skills ─────────────────────────────────────────────────────────────
 const skills: { group: string; items: string[] }[] = [
     {
-        group: "Languages & frameworks",
-        items: ["TypeScript", "JavaScript", "React", "Next.js", "Vue.js", "Nuxt.js", "Node.js", "HTML", "CSS/SCSS"],
+        group: "Languages",
+        items: ["TypeScript", "JavaScript", "Swift", "Kotlin", "HTML", "CSS/SCSS"],
     },
     {
-        group: "State, data & real-time",
-        items: ["Redux Toolkit", "Zustand", "Vuex", "GraphQL", "REST APIs", "WebSocket", "WebRTC"],
+        group: "Frontend",
+        items: ["React", "Next.js", "Vue.js", "Nuxt.js", "Redux Toolkit", "Zustand", "Vuex", "Tailwind CSS", "shadcn/ui", "WCAG/ADA"],
     },
     {
-        group: "UI & accessibility",
-        items: ["Tailwind CSS", "shadcn/ui", "component libraries", "WCAG", "ADA compliance"],
+        group: "APIs, real-time & security",
+        items: ["Node.js", "GraphQL", "REST APIs", "WebSocket", "WebRTC", "RBAC", "end-to-end encryption"],
+    },
+    {
+        group: "Native apps",
+        items: ["SwiftUI", "AppKit", "Android (Kotlin)"],
     },
     {
         group: "AI & Web3",
@@ -97,7 +101,7 @@ const skills: { group: string; items: string[] }[] = [
 // ─── Data: experience (most recent first) ─────────────────────────────────────
 const experience: Role[] = [
     {
-        title: "Senior Frontend Engineer",
+        title: "Senior Software Engineer",
         company: "IDEEZA",
         companyUrl: "https://ideeza.com/",
         start: "2025",
@@ -111,7 +115,7 @@ const experience: Role[] = [
         tech: ["Next.js", "TypeScript", "Tailwind CSS", "Generative AI", "Web3", "Three.js"],
     },
     {
-        title: "Senior Frontend Engineer",
+        title: "Senior Software Engineer",
         company: "Revo Interactive",
         companyUrl: "https://revo-interactive.com/",
         start: "2024",
@@ -128,7 +132,7 @@ const experience: Role[] = [
         tech: ["Next.js", "TypeScript", "GraphQL", "Golang", "Tailwind CSS"],
     },
     {
-        title: "Senior Frontend Engineer",
+        title: "Senior Software Engineer",
         company: "UMR Labs",
         companyUrl: "https://umrlabs.com/",
         start: "2023",
