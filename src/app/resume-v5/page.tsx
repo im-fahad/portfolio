@@ -1,0 +1,433 @@
+// Resume v5: single-column, ATS-friendly layout.
+//
+// Built so applicant-tracking systems read the PDF in the right order:
+//   - one column, in reading order (name and contact first, education last)
+//   - plain-text section headings with no letter-spacing (wide tracking makes
+//     PDF text extract as "E X P E R I E N C E")
+//   - no photo, no icons standing in for words, links shown as readable text
+//   - content flows naturally across A4 pages instead of fixed-height sheets
+//
+// Resume v4 is the designed, two-column version and is left unchanged.
+
+import type { Metadata } from "next";
+import PrintButton from "./PrintButton";
+
+// Chrome uses the page title as the default file name when saving to PDF.
+export const metadata: Metadata = {
+    title: "Abdullah Al Fahad - Resume",
+    description: "Resume of Abdullah Al Fahad, Senior Frontend Engineer.",
+};
+
+// ─── Types ────────────────────────────────────────────────────────────────────
+// A bullet is plain text, or text led by a bold project label (optionally linked).
+type Bullet = string | { label: string; url?: string; text: string };
+
+interface Role {
+    title: string;
+    company: string;
+    companyUrl?: string;
+    // Use "Mon YYYY" (e.g. "Mar 2025") when known: recruiters read tenure from these.
+    start: string;
+    end: string;
+    bullets: Bullet[];
+    tech?: string[];
+}
+
+interface OpenSourceProject {
+    name: string;
+    url: string;
+    demoUrl?: string;
+    text: string;
+}
+
+interface FreelanceProject {
+    name: string;
+    url: string;
+    text: string;
+    tech: string[];
+}
+
+// ─── Data: header ─────────────────────────────────────────────────────────────
+const person = {
+    name: "Abdullah Al Fahad",
+    title: "Senior Frontend Engineer",
+    location: "Dhaka, Bangladesh",
+    phone: { label: "+880 1738-916935", href: "tel:+8801738916935" },
+    email: "abdullahalfahad.bd@gmail.com",
+};
+
+const links = [
+    { label: "al-fahad.vercel.app", url: "https://al-fahad.vercel.app/" },
+    { label: "github.com/im-fahad", url: "https://github.com/im-fahad" },
+    { label: "linkedin.com/in/im-fahad", url: "https://www.linkedin.com/in/im-fahad/" },
+    { label: "npmjs.com/~glitchlab", url: "https://www.npmjs.com/~glitchlab" },
+];
+
+const summary =
+    "Senior Frontend Engineer with 8+ years shipping production React, Next.js, Vue, and Nuxt apps " +
+    "for teams in Japan, the US, and Bangladesh. Specializes in AI-driven interfaces with streaming " +
+    "LLM UX, Web3, real-time features (WebRTC, WebSocket), and accessible, WCAG-compliant UI. Led a " +
+    "full platform rewrite, mentored junior engineers, and publishes open source, including npm " +
+    "packages and OwnDesk, an end-to-end encrypted remote desktop.";
+
+// ─── Data: skills ─────────────────────────────────────────────────────────────
+const skills: { group: string; items: string[] }[] = [
+    {
+        group: "Languages & frameworks",
+        items: ["TypeScript", "JavaScript", "React", "Next.js", "Vue.js", "Nuxt.js", "Node.js", "HTML", "CSS/SCSS"],
+    },
+    {
+        group: "State, data & real-time",
+        items: ["Redux Toolkit", "Zustand", "Vuex", "GraphQL", "REST APIs", "WebSocket", "WebRTC"],
+    },
+    {
+        group: "UI & accessibility",
+        items: ["Tailwind CSS", "shadcn/ui", "component libraries", "WCAG", "ADA compliance"],
+    },
+    {
+        group: "AI & Web3",
+        items: ["Generative AI", "Streaming LLM interfaces", "Web3 wallet integration", "NFT marketplaces"],
+    },
+    {
+        group: "Testing & tooling",
+        items: ["Vitest", "Git", "GitHub Actions", "Docker", "Sentry", "Figma", "Cursor", "Claude Code"],
+    },
+];
+
+// ─── Data: experience (most recent first) ─────────────────────────────────────
+const experience: Role[] = [
+    {
+        title: "Senior Frontend Engineer",
+        company: "IDEEZA",
+        companyUrl: "https://ideeza.com/",
+        start: "2025",
+        end: "Present",
+        bullets: [
+            "Architected the AI-facing frontend of a blockchain platform with 10,000+ active users that turns product ideas into hardware blueprints (circuits, 3D models, code) and secures the IP on-chain.",
+            "Owned the full prompt-to-output UX: streaming LLM responses, generation flow, and real-time feedback loops.",
+            "Shipped Web3 wallet integration and an NFT marketplace for trading blueprints with the $IDZ token.",
+            "Collaborated with the Three.js team on interactive 2D/3D blueprint viewers and customization tools.",
+        ],
+        tech: ["Next.js", "TypeScript", "Tailwind CSS", "Generative AI", "Web3", "Three.js"],
+    },
+    {
+        title: "Senior Frontend Engineer",
+        company: "Revo Interactive",
+        companyUrl: "https://revo-interactive.com/",
+        start: "2024",
+        end: "2025",
+        bullets: [
+            "Partnered on client projects with STEAH Inc. (Japan), a social-tech studio serving the healthcare, welfare, and environmental sectors.",
+            {
+                label: "ENEOS Dry Ice System",
+                text: "Delivered a secure B2B portal for industrial dry-ice operations covering ordering, inventory, real-time status, and reporting.",
+            },
+            "Implemented role-based access control (RBAC), session management, and secure API integration across authentication and authorization flows.",
+            "Automated the end-to-end fulfillment workflow by integrating logistics, ERP, and monitoring APIs.",
+        ],
+        tech: ["Next.js", "TypeScript", "GraphQL", "Golang", "Tailwind CSS"],
+    },
+    {
+        title: "Senior Frontend Engineer",
+        company: "UMR Labs",
+        companyUrl: "https://umrlabs.com/",
+        start: "2023",
+        end: "2024",
+        bullets: [
+            {
+                label: "Webaccess",
+                url: "https://webaccess.ai/",
+                text: "Developed a WCAG/ADA-compliant accessibility plugin in vanilla JavaScript that drops into any host site, plus a reusable Next.js component library on Laravel REST APIs with NextAuth.",
+            },
+            {
+                label: "Pintoe",
+                text: "Engineered real-time audio/video calling and live streaming with WebRTC from scratch, plus WebSocket live chat and PayPal checkout for premium upgrades.",
+            },
+            {
+                label: "Sentinel EP",
+                text: "Architected the Vue.js and Tailwind CSS frontend from scratch on a Laravel Blade backend.",
+            },
+        ],
+        tech: ["Next.js", "TypeScript", "Vue.js", "Vuex", "Redux", "WebRTC", "WebSocket", "Tailwind CSS", "Laravel"],
+    },
+    {
+        title: "Software Engineer",
+        company: "iQuantile",
+        companyUrl: "https://www.iquantile.com/",
+        start: "2022",
+        end: "2023",
+        bullets: [
+            {
+                label: "Quantibly",
+                url: "https://quantibly.com/",
+                text: "Led the end-to-end Vue.js rewrite of a SaaS platform used by 100+ non-profit clients, from planning through production launch.",
+            },
+            "Mentored 5+ junior engineers through code reviews, pair programming, and architecture decisions.",
+            "Integrated Django REST APIs for the fundraising, financial reporting, and donor engagement modules.",
+        ],
+        tech: ["Vue.js", "Vuex", "Tailwind CSS", "Django REST"],
+    },
+    {
+        title: "Software Developer",
+        company: "Joules Labs",
+        companyUrl: "https://www.jouleslabs.com/",
+        start: "2018",
+        end: "2022",
+        bullets: [
+            {
+                label: "Crowdfundly",
+                url: "https://crowdfundly.com/",
+                text: "Built a multi-tenant crowdfunding SaaS in Nuxt.js serving 10,000+ active clients, including the admin panel and a reusable component library.",
+            },
+            "Shipped a companion WordPress plugin with the plugin team, extending the SaaS to 1,000+ WordPress sites.",
+            "Integrated Laravel REST APIs and worked with the UI team on design-system specs.",
+        ],
+        tech: ["Nuxt.js", "Vue.js", "Vuex", "Tailwind CSS", "Laravel", "WordPress"],
+    },
+    {
+        title: "Web Developer",
+        company: "Kodeeo",
+        companyUrl: "https://www.kodeeo.com/",
+        start: "2017",
+        end: "2018",
+        bullets: [
+            "Coded client marketing and product pages under tight deadlines with HTML, SCSS, and JavaScript.",
+            "Worked with the PHP/Laravel backend team on REST API integrations.",
+        ],
+    },
+];
+
+// ─── Data: open source ────────────────────────────────────────────────────────
+// npm download figures are all-time totals from the npm API (checked Dec 2026),
+// rounded down so they stay true as the counts grow. OwnDesk's test count is
+// the sum of the suites in its README (295 unit + 5 UI tests).
+const openSource: OpenSourceProject[] = [
+    {
+        name: "OwnDesk",
+        url: "https://github.com/im-fahad/OwnDesk",
+        text: "End-to-end encrypted WebRTC remote desktop for personal Macs, controlled from a Mac, Android phone, or iPhone with no account, cloud service, or open ports. Hardware-backed signing keys, an SSH terminal, and clipboard sync; built in Swift, Kotlin, and TypeScript with 300 automated tests.",
+    },
+    {
+        name: "@glitchlab/react-video-player",
+        url: "https://www.npmjs.com/package/@glitchlab/react-video-player",
+        demoUrl: "https://video-player-playgraound.vercel.app/",
+        text: "Lightweight HLS video player for React (~17 KB gzipped) with quality switching, captions, chapters, and thumbnail seek previews. 2,800+ downloads on npm.",
+    },
+    {
+        name: "@glitchlab/vue-video-player",
+        url: "https://www.npmjs.com/package/@glitchlab/vue-video-player",
+        demoUrl: "https://video-player-playgraound.vercel.app/",
+        text: "Vue 3 port of the player with the same API, built on the Composition API. 1,900+ downloads on npm.",
+    },
+    {
+        name: "@glitchlab/accessify",
+        url: "https://www.npmjs.com/package/@glitchlab/accessify",
+        demoUrl: "https://accessify-playground.vercel.app/",
+        text: "MIT-licensed accessibility widget with font sizing, color modes, dyslexia aids, keyboard navigation, and a built-in WCAG scanner. 4,300+ downloads on npm.",
+    },
+    {
+        name: "OwnSpace",
+        url: "https://github.com/im-fahad/OwnSpace",
+        text: "Free Mac cleaner in SwiftUI that finds caches, logs, Xcode leftovers, and package caches, shows the space each takes, and moves selected items to the Trash. Runs fully offline.",
+    },
+];
+
+// ─── Data: freelance ──────────────────────────────────────────────────────────
+const freelance: FreelanceProject[] = [
+    {
+        name: "Traders Connect",
+        url: "https://tradersconnect.com/",
+        text: "Redesigned the trading-management UI (copy-trading dashboard, performance analytics, broker comparison) and integrated real-time account data and execution flows over REST APIs.",
+        tech: ["Next.js", "TypeScript", "Tailwind CSS"],
+    },
+    {
+        name: "AI or NOT",
+        url: "https://www.aiornot.com/",
+        text: "Launched the PayPal premium subscription flow and fixed critical bugs across the React codebase.",
+        tech: ["Next.js", "TypeScript", "AWS Amplify"],
+    },
+];
+
+// ─── Print rules (scoped to this page) ────────────────────────────────────────
+// Global base styles give the body a dark background, so force white on paper,
+// and hide the site-wide Accessify widget, which has no print styles of its own.
+const printCss = `
+@page { size: A4; margin: 12mm 14mm; }
+@media print {
+    html, body { background: #fff !important; }
+    .accessify-root, .accessify-trigger, .accessify-panel { display: none !important; }
+}
+`;
+
+// ─── Styles ───────────────────────────────────────────────────────────────────
+// The global base layer makes headings and links white and paragraphs light,
+// so every text element below sets its own color and weight.
+// A4 width on desktop; full width with smaller padding on phones. Print ignores both.
+const sheet = "mx-auto w-full max-w-[21cm] bg-white px-5 pt-8 pb-24 sm:px-[14mm] sm:py-[12mm] font-Inter text-[12.5px] font-normal leading-[1.45] text-gray-800 shadow-2xl print:max-w-none print:w-auto print:p-0 print:shadow-none";
+const sectionTitle = "mt-5 mb-2 border-b border-gray-300 pb-1 text-[12.5px] font-bold uppercase text-primary-900 break-after-avoid";
+const link = "text-secondary-700 hover:underline focus-visible:underline focus-visible:outline-none";
+// Teal is kept for links that are only links (header contacts, "Live demo").
+// Names that happen to be links (companies, projects, packages) stay dark so
+// linked and unlinked names look the same; they turn teal on hover.
+const linkHover = "hover:text-secondary-700 hover:underline focus-visible:text-secondary-700 focus-visible:underline focus-visible:outline-none";
+const nameLink = `text-gray-900 ${linkHover}`;
+const orgName = "font-medium text-gray-700";
+const orgLink = `${orgName} ${linkHover}`;
+const muted = "text-gray-500";
+const bulletList = "mt-1 list-disc space-y-0.5 pl-[1.15em] marker:text-gray-400";
+const techLine = "mt-1 text-[11.5px] font-normal text-gray-600";
+
+// ─── Renderers ────────────────────────────────────────────────────────────────
+// Anchors stay inline (never flex/block) so Chrome's "Save as PDF" keeps them clickable.
+const ExternalLink = ({ href, children, className = link }: { href: string; children: React.ReactNode; className?: string }) => (
+    <a href={href} target="_blank" rel="noreferrer noopener" className={className}>{children}</a>
+);
+
+// Joins inline items with a middle dot.
+const Dotted = ({ items }: { items: React.ReactNode[] }) => (
+    <>
+        {items.map((item, i) => (
+            <span key={i}>
+                {i > 0 && <span className={muted} aria-hidden="true"> · </span>}
+                {item}
+            </span>
+        ))}
+    </>
+);
+
+const renderBullet = (bullet: Bullet, key: number) => (
+    <li key={key}>
+        {typeof bullet === "string" ? bullet : (
+            <>
+                <span className="font-semibold text-gray-900">
+                    {bullet.url ? <ExternalLink href={bullet.url} className={nameLink}>{bullet.label}</ExternalLink> : bullet.label}:
+                </span>{" "}
+                {bullet.text}
+            </>
+        )}
+    </li>
+);
+
+const renderRole = (role: Role, key: number) => (
+    <article key={key} className="mb-3.5 last:mb-0 break-inside-avoid">
+        <div className="flex items-baseline justify-between gap-4">
+            <h3 className="text-[13px] font-semibold text-gray-900">
+                {role.title}
+                <span className={`${muted} font-normal`}>, </span>
+                {role.companyUrl
+                    ? <ExternalLink href={role.companyUrl} className={orgLink}>{role.company}</ExternalLink>
+                    : <span className={orgName}>{role.company}</span>}
+            </h3>
+            <p className="shrink-0 text-[12px] font-medium text-gray-700 tabular-nums">{role.start} – {role.end}</p>
+        </div>
+        <ul className={bulletList}>{role.bullets.map((bullet, i) => renderBullet(bullet, i))}</ul>
+        {role.tech && (
+            <p className={techLine}><span className="font-medium text-gray-700">Tech:</span> {role.tech.join(", ")}</p>
+        )}
+    </article>
+);
+
+// ─── Page ─────────────────────────────────────────────────────────────────────
+export default function ResumeV5() {
+    return (
+        <div className="min-h-screen bg-primary-900 sm:py-10 print:min-h-0 print:bg-white print:py-0">
+            <style dangerouslySetInnerHTML={{ __html: printCss }} />
+            <PrintButton />
+
+            <main id="resumeV5" className={sheet}>
+                {/* Header */}
+                <header>
+                    <h1 className="text-[26px] font-bold leading-tight text-primary-900">{person.name}</h1>
+                    <p className="mt-0.5 text-[14px] font-medium text-secondary-700">{person.title}</p>
+                    <p className="mt-2 font-normal text-gray-700">
+                        <Dotted items={[
+                            person.location,
+                            <a key="phone" href={person.phone.href} className={link}>{person.phone.label}</a>,
+                            <a key="email" href={`mailto:${person.email}`} className={link}>{person.email}</a>,
+                        ]} />
+                    </p>
+                    <p className="mt-0.5 font-normal text-gray-700">
+                        <Dotted items={links.map((l) => <ExternalLink key={l.url} href={l.url}>{l.label}</ExternalLink>)} />
+                    </p>
+                </header>
+
+                {/* Summary */}
+                <section>
+                    <h2 className={sectionTitle}>Summary</h2>
+                    <p className="font-normal">{summary}</p>
+                </section>
+
+                {/* Skills */}
+                <section>
+                    <h2 className={sectionTitle}>Skills</h2>
+                    <ul className="space-y-0.5">
+                        {skills.map((s) => (
+                            <li key={s.group}>
+                                <span className="font-semibold text-gray-900">{s.group}:</span> {s.items.join(", ")}
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+
+                {/* Experience */}
+                <section>
+                    <h2 className={sectionTitle}>Experience</h2>
+                    {experience.map((role, i) => renderRole(role, i))}
+                </section>
+
+                {/* Open source */}
+                <section className="break-inside-avoid">
+                    <h2 className={sectionTitle}>Open Source</h2>
+                    <ul className="space-y-1.5">
+                        {openSource.map((pkg) => (
+                            <li key={pkg.name}>
+                                <h3 className="text-[13px] font-semibold text-gray-900">
+                                    <ExternalLink href={pkg.url} className={nameLink}>{pkg.name}</ExternalLink>
+                                    {pkg.demoUrl && (
+                                        <span className="font-normal">
+                                            <span className={muted}> · </span>
+                                            <ExternalLink href={pkg.demoUrl}>Live demo</ExternalLink>
+                                        </span>
+                                    )}
+                                </h3>
+                                <p className="font-normal">{pkg.text}</p>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+
+                {/* Freelance */}
+                <section className="break-inside-avoid">
+                    <h2 className={sectionTitle}>Freelance Projects</h2>
+                    <ul className="space-y-1.5">
+                        {freelance.map((project) => (
+                            <li key={project.name}>
+                                <h3 className="text-[13px] font-semibold text-gray-900">
+                                    <ExternalLink href={project.url} className={nameLink}>{project.name}</ExternalLink>
+                                </h3>
+                                <p className="font-normal">{project.text}</p>
+                                <p className={techLine}><span className="font-medium text-gray-700">Tech:</span> {project.tech.join(", ")}</p>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+
+                {/* Education & languages */}
+                <section className="break-inside-avoid">
+                    <h2 className={sectionTitle}>Education</h2>
+                    <div className="flex items-baseline justify-between gap-4">
+                        <h3 className="text-[13px] font-semibold text-gray-900">
+                            {"B.Sc. in Mechatronics Engineering"}
+                            <span className={`${muted} font-normal`}>, </span>
+                            <ExternalLink href="https://wub.edu.bd/" className={orgLink}>World University of Bangladesh</ExternalLink>
+                        </h3>
+                        <p className="shrink-0 text-[12px] font-medium text-gray-700">2022</p>
+                    </div>
+
+                    <h2 className={sectionTitle}>Languages</h2>
+                    <p className="font-normal">Bengali (native), English (professional working proficiency)</p>
+                </section>
+            </main>
+        </div>
+    );
+}
