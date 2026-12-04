@@ -140,7 +140,7 @@ export default function Home() {
 						</ul>
 						<Link
 							className="inline-flex items-baseline leading-tight text-neutral-300 hover:text-white focus-visible:text-white font-semibold text-base group/link mt-8"
-							href="/abdullah_al_fahad_resume_v5.pdf"
+							href="/abdullah_al_fahad_resume.pdf"
 							target="_blank"
 							aria-label="View Full Resume (opens in a new tab)"
 						>
@@ -471,7 +471,7 @@ export default function Home() {
 							<div className="mt-12">
 								<Link
 									className="inline-flex items-baseline leading-tight text-neutral-300 hover:text-white focus-visible:text-white font-semibold text-base group/link"
-									href="/abdullah_al_fahad_resume_v5.pdf"
+									href="/abdullah_al_fahad_resume.pdf"
 									target="_blank"
 									aria-label="View Full Resume (opens in a new tab)"
 								>
