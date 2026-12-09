@@ -1,7 +1,7 @@
 "use client"
 import Image from "next/image";
 import Icon from "@mdi/react";
-import { mdiGithub, mdiGitlab, mdiLinkedin, mdiNpm, mdiOpenInNew } from "@mdi/js";
+import { mdiEmailOutline, mdiGithub, mdiGitlab, mdiLinkedin, mdiNpm, mdiOpenInNew } from "@mdi/js";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -76,6 +76,14 @@ export default function Home() {
     const sectionTitle = "text-sm font-bold uppercase tracking-widest text-neutral-200";
     const stickyBar = "sticky top-0 z-20 -mx-6 mb-4 w-screen bg-matte/80 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:mb-9 lg:bg-transparent lg:backdrop-blur-none";
 
+    // Hero skill pills, in the order of resume v6: core stack first, then the
+    // supporting stack in the fainter pill.
+    const primarySkills = [
+        "TypeScript", "React", "Next.js", "React Native", "Expo", "Agentic AI",
+        "Claude Code", "Cursor", "WebSocket", "Node.js", "Tailwind CSS",
+    ];
+    const secondarySkills = ["Vue.js", "Nuxt.js", "WebRTC", "Swift", "Kotlin"];
+
     return (
 		<main className="relative w-full h-full min-h-screen bg-matte text-neutral-300">
 			<div
@@ -89,54 +97,28 @@ export default function Home() {
 							<Link href="/">Abdullah Al Fahad</Link>
 						</h1>
 						<h2 className="mt-3 text-lg font-medium tracking-tight text-neutral-200 sm:text-xl">
-							Senior Front-end Engineer
+							Senior Software Engineer, AI Products
 						</h2>
 						<p className="mt-4 max-w-md leading-normal text-neutral-300">
-							Senior Frontend Engineer with 8+ years delivering production web and
-							mobile applications. Strong bias toward clean code, performance, and
-							ownership.
+							8+ years shipping production web and mobile apps, now building AI
+							products. I work agent-first with Claude Code and Cursor, backed by
+							tests.
 						</p>
 
 						<ul
 							className={`${skillsWrap} max-w-lg`}
 							aria-label="Technologies used"
 						>
-							<li className={skillItem}>
-								<div className={skillPill}>TypeScript</div>
-							</li>
-							<li className={skillItem}>
-								<div className={skillPill}>React.js</div>
-							</li>
-							<li className={skillItem}>
-								<div className={skillPill}>Next.js</div>
-							</li>
-							<li className={skillItem}>
-								<div className={skillPill}>Vue.js</div>
-							</li>
-							<li className={skillItem}>
-								<div className={skillPill}>Nuxt.js</div>
-							</li>
-							<li className={skillItem}>
-								<div className={skillPill}>Tailwind CSS</div>
-							</li>
-							<li className={skillItem}>
-								<div className={skillPill}>GraphQL</div>
-							</li>
-							<li className={skillItem}>
-								<div className={skillPill}>Generative AI</div>
-							</li>
-							<li className={skillItem}>
-								<div className={skillPill}>Node.js</div>
-							</li>
-							<li className={skillItem}>
-								<div className={skillPillExt}>React Native</div>
-							</li>
-							<li className={skillItem}>
-								<div className={skillPillExt}>WebRTC</div>
-							</li>
-							<li className={skillItem}>
-								<div className={skillPillExt}>Docker</div>
-							</li>
+							{primarySkills.map((s) => (
+								<li key={s} className={skillItem}>
+									<div className={skillPill}>{s}</div>
+								</li>
+							))}
+							{secondarySkills.map((s) => (
+								<li key={s} className={skillItem}>
+									<div className={skillPillExt}>{s}</div>
+								</li>
+							))}
 						</ul>
 						<Link
 							className="inline-flex items-baseline leading-tight text-neutral-300 hover:text-white focus-visible:text-white font-semibold text-base group/link mt-8"
@@ -227,7 +209,7 @@ export default function Home() {
 							<li className="mr-5 text-xs shrink-0">
 								<Link
 									className="block text-neutral-300 hover:text-white transition-all"
-									href="https://www.npmjs.com/~al_fahad"
+									href="https://www.npmjs.com/~glitchlab"
 									target="_blank"
 									rel="noreferrer noopener"
 									aria-label="NPM (opens in a new tab)"
@@ -269,6 +251,19 @@ export default function Home() {
 									/>
 								</Link>
 							</li>
+							<li className="mr-5 text-xs shrink-0">
+								<a
+									className="block text-neutral-300 hover:text-white transition-all"
+									href="mailto:abdullahalfahad.bd@gmail.com"
+									aria-label="Email"
+									title="Email"
+								>
+									<Icon
+										path={mdiEmailOutline}
+										size={1}
+									/>
+								</a>
+							</li>
 						</ul>
 					</div>
 				</div>
@@ -287,27 +282,25 @@ export default function Home() {
 						</div>
 						<div className="z-10 sm:col-span-6">
 							<p className="mb-4 text-neutral-200">
-								Senior Frontend Engineer with 8+ years delivering production web and
-								mobile applications across React, Next.js, Vue, and Nuxt ecosystems.
-								Experienced in real-time systems, AI integrations, and Web3 wallet
-								flows.
+								I&apos;m a Senior Software Engineer with 8+ years shipping production
+								web and mobile apps, now focused on AI products. At IDEEZA I build the
+								user-facing side of an agentic AI platform that turns product ideas
+								into hardware designs: prompt-to-build flows on web (Next.js) and
+								mobile (React Native), live AI job progress over WebSockets, an AI
+								copilot, and usage-based credit billing.
 								<br />
 								<br />
-								Proven track record leading cross-border teams and shipping
-								full-featured products end-to-end — from architecture and API
-								integration to component design and deployment. Strong bias toward
-								clean code, performance, and ownership.
+								I work agent-first with Claude Code and Cursor, and back that speed
+								with tests: 1,200+ commits co-authored with Claude Code since May 2026,
+								and 900+ Jest tests on the IDEEZA mobile app. On my own time I build
+								native apps the same way, in Swift and Kotlin.
 								<br />
 								<br />
-								On the mobile side, I build cross-platform applications with React
-								Native, Ionic, and Capacitor. I complement this with solid state
-								management through Redux and Zustand, and real-time communication
-								using WebSockets and WebRTC.
-								<br />
-								<br />
-								Beyond the frontend, I bring hands-on backend experience with
-								Node.js, Laravel, and Django, which allows me to own features
-								end-to-end — from API design and data modeling to pixel-perfect UI.
+								Before AI, I built WebRTC calling and live streaming, Web3 wallet
+								flows, and WCAG accessibility tooling for teams in Japan, the US, and
+								Bangladesh. I&apos;ve led the rewrite of a SaaS platform through
+								launch, mentored junior engineers, and own features end to end, with
+								hands-on backend experience in Node.js, Laravel, and Django.
 							</p>
 						</div>
 					</section>
@@ -325,25 +318,29 @@ export default function Home() {
 								{[
 									{
 										href: "https://ideeza.com/",
-										company: "Ideeza",
-										role: "Senior Front-end Engineer",
+										company: "IDEEZA",
+										role: "Senior Software Engineer",
 										duration: "2025 – present",
-										desc: "Architected the AI-facing frontend for a blockchain platform that converts product ideas into hardware blueprints (circuits, 3D models, code) and secures IP on-chain. Owned the full prompt-to-output UX — streaming LLM responses, generation flow, and real-time feedback loops. Shipped Web3 wallet integration and NFT marketplace.",
+										desc: "Agentic AI platform with 10,000+ active users that turns product ideas into hardware designs (circuits, 3D models, code) and secures the IP on-chain. Built the prompt-to-build flow end to end on web and mobile, in six languages; real-time AI job tracking over WebSockets (live progress, queue position, cancel and refund, retry, resume after reload); the mobile AI Copilot with voice input; usage-based AI credit billing with an admin pricing tool; and AI video and audio generation with HLS playback. Ships agent-first with Claude Code (1,200+ co-authored commits since May 2026), backed by 900+ mobile Jest tests. Also shipped WalletConnect wallet integration and an NFT marketplace.",
 										skills: [
 											"Next.js",
+											"React Native",
+											"Expo",
 											"TypeScript",
-											"Tailwind CSS",
-											"Generative AI",
-											"Web3",
+											"WebSocket",
 											"Three.js",
+											"Tailwind CSS",
+											"Jest",
+											"Vitest",
+											"Web3",
 										],
 									},
 									{
-										href: "http://revo-interactive.com/",
+										href: "https://revo-interactive.com/",
 										company: "Revo Interactive",
-										role: "Senior Front-end Engineer",
+										role: "Senior Software Engineer",
 										duration: "2024 – 2025",
-										desc: "Delivered multiple client projects in partnership with STEAH Inc. (Japan). Built a secure B2B portal for industrial dry-ice operations — ordering, inventory, real-time status, and reporting. Implemented RBAC, session management, and secure API integration across auth and authorization flows.",
+										desc: "Client work for STEAH Inc. (Japan), a social-tech studio in healthcare, welfare, and the environment. Delivered the ENEOS Dry Ice System, a secure B2B portal for industrial dry-ice operations covering ordering, inventory, real-time status, and reporting. Implemented RBAC, session management, and secure API integration across the authentication flows, and automated the end-to-end fulfillment workflow by integrating logistics, ERP, and monitoring APIs.",
 										skills: [
 											"Next.js",
 											"TypeScript",
@@ -355,17 +352,19 @@ export default function Home() {
 									{
 										href: "https://umrlabs.com/",
 										company: "UMR Labs",
-										role: "Senior Front-end Engineer",
+										role: "Senior Software Engineer",
 										duration: "2023 – 2024",
-										desc: "Built a WCAG/ADA-compliant accessibility plugin in vanilla JavaScript. Delivered real-time audio/video calling and live streaming using WebRTC from scratch. Implemented WebSocket-driven live chat and PayPal checkout. Architected Vue.js + Tailwind CSS frontend for Sentinel EP from scratch.",
+										desc: "Webaccess: developed a WCAG/ADA-compliant accessibility plugin in vanilla JavaScript that drops into any host site, plus a reusable Next.js component library on Laravel REST APIs with NextAuth. Pintoe: built WebRTC audio/video calls and live streaming from scratch, with WebSocket chat and PayPal. Sentinel EP: architected the Vue.js and Tailwind CSS frontend from scratch on a Laravel Blade backend.",
 										skills: [
 											"Next.js",
 											"TypeScript",
+											"Vue.js",
+											"Vuex",
 											"Redux",
 											"WebRTC",
 											"WebSocket",
-											"Vue.js",
 											"Tailwind CSS",
+											"Laravel",
 										],
 									},
 									{
@@ -373,7 +372,7 @@ export default function Home() {
 										company: "iQuantile",
 										role: "Software Engineer",
 										duration: "2022 – 2023",
-										desc: "Led the Vue.js rewrite of Quantibly, a non-profit SaaS platform, end-to-end — from planning through production launch. Mentored junior engineers and integrated Django REST APIs covering fundraising, financial reporting, and donor engagement modules.",
+										desc: "Led the end-to-end Vue.js rewrite of Quantibly, a SaaS platform for 100+ non-profit clients, from planning through launch. Mentored 5+ junior engineers through code reviews, pair programming, and architecture decisions, and integrated Django REST APIs for the fundraising, financial reporting, and donor engagement modules.",
 										skills: ["Vue.js", "Vuex", "Tailwind CSS", "Django"],
 									},
 									{
@@ -381,7 +380,7 @@ export default function Home() {
 										company: "Joules Labs",
 										role: "Software Developer",
 										duration: "2018 – 2022",
-										desc: "Built a multi-tenant crowdfunding SaaS (Crowdfundly) with Nuxt.js, including an admin panel and reusable component library. Shipped a companion WordPress plugin extending the SaaS to 1,000+ WP sites. Integrated Laravel REST APIs and collaborated with the UI team on design system specs.",
+										desc: "Built Crowdfundly, a multi-tenant crowdfunding SaaS in Nuxt.js serving 10,000+ active clients, including the admin panel and a reusable component library, on Laravel REST APIs. Shipped a companion WordPress plugin with the plugin team, extending the SaaS to 1,000+ WordPress sites. Collaborated with the UI team on design system specs.",
 										skills: [
 											"Nuxt.js",
 											"Vuex",
@@ -502,15 +501,15 @@ export default function Home() {
 								{[
 									{
 										href: "https://ideeza.com/",
-										title: "Ideeza Platform",
-										desc: "Architected the AI-facing frontend for a blockchain platform that converts product ideas into hardware blueprints (circuits, 3D models, code) and secures IP on-chain. Owned the full prompt-to-output UX — streaming LLM responses, generation flow, and real-time feedback loops. Shipped Web3 wallet integration and NFT marketplace.",
+										title: "IDEEZA Platform",
+										desc: "Agentic AI platform with 10,000+ active users that turns product ideas into hardware designs (circuits, 3D models, code) and secures the IP on-chain. Built the prompt-to-build flow on web and mobile, with results in an interactive 3D viewer, live AI job progress over WebSockets, the mobile AI Copilot, and usage-based credit billing.",
 										skills: [
 											"Next.js",
+											"React Native",
 											"TypeScript",
-											"Tailwind CSS",
-											"Generative AI",
-											"Web3",
+											"WebSocket",
 											"Three.js",
+											"Web3",
 										],
 										img: "/images/ideeza.png",
 									},
@@ -557,14 +556,14 @@ export default function Home() {
 									{
 										href: "https://quantibly.com/",
 										title: "Quantibly",
-										desc: "Led the Vue.js rewrite of a non-profit SaaS platform end-to-end — from planning through production launch. Mentored junior engineers and integrated Django REST APIs covering fundraising, financial reporting, and donor engagement modules.",
+										desc: "Led the end-to-end Vue.js rewrite of a SaaS platform for 100+ non-profit clients, from planning through launch. Mentored 5+ junior engineers and integrated Django REST APIs for the fundraising, financial reporting, and donor engagement modules.",
 										skills: ["Vue.js", "Vuex", "Tailwind CSS", "Django"],
 										img: "/images/quantibly.png",
 									},
 									{
 										href: "https://crowdfundly.com/",
 										title: "Crowdfundly",
-										desc: "Built a multi-tenant crowdfunding SaaS with Nuxt.js, including an admin panel and reusable component library. Shipped a companion WordPress plugin extending the SaaS to 1,000+ WP sites.",
+										desc: "Built a multi-tenant crowdfunding SaaS in Nuxt.js serving 10,000+ active clients, including the admin panel and a reusable component library. Shipped a companion WordPress plugin extending the SaaS to 1,000+ WordPress sites.",
 										skills: [
 											"Nuxt.js",
 											"Vuex",
@@ -577,7 +576,7 @@ export default function Home() {
 									{
 										href: "https://www.aiornot.com/",
 										title: "AI or NOT",
-										desc: "Implemented PayPal-based premium subscription flow and resolved critical bugs across the React codebase.",
+										desc: "AI-generated content detection SaaS: launched the PayPal premium subscription flow, added CSV report export, and fixed critical bugs across the React codebase.",
 										skills: [
 											"Next.js",
 											"TypeScript",
@@ -746,26 +745,35 @@ export default function Home() {
 					<section
 						id="opensource"
 						className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24"
-						aria-label="Open source packages"
+						aria-label="Open source projects"
 					>
 						<div className={stickyBar}>
-							<h2 className={sectionTitle}>Open Source Packages</h2>
+							<h2 className={sectionTitle}>Open Source</h2>
 						</div>
 						<div>
 							<ul className="group/list">
+								{/* Download figures are all-time npm totals from resume v6 (checked Dec 2026),
+								    rounded down so they stay true as the counts grow. OwnDesk and OwnSpace
+								    have no screenshot yet, so they render as text-only cards. */}
 								{[
+									{
+										year: "2026",
+										href: "https://github.com/im-fahad/OwnDesk",
+										title: "OwnDesk",
+										desc: "End-to-end encrypted WebRTC remote desktop for your own Macs, from a Mac, Android phone, or iPhone, with no account, cloud, or open ports. Built agent-first with Claude Code in Swift, Kotlin, and TypeScript; 300 tests.",
+									},
 									{
 										year: "2026",
 										href: "https://www.npmjs.com/package/@glitchlab/react-video-player",
 										title: "@glitchlab/react-video-player",
-										desc: "A modern, feature-rich video player component for React — published to npm under the GlitchLab namespace.",
+										desc: "Lightweight HLS video player for React (~17 KB gzipped) with quality switching, captions, chapters, and thumbnail seek previews. 2,800+ downloads on npm.",
 										img: "/images/react-video-player-npm.png",
 									},
 									{
 										year: "2026",
 										href: "https://www.npmjs.com/package/@glitchlab/vue-video-player",
 										title: "@glitchlab/vue-video-player",
-										desc: "Vue.js port of the GlitchLab video player — same API surface, idiomatic Vue 3 composition.",
+										desc: "Vue 3 port of the player with the same API, built on the Composition API. 1,900+ downloads on npm.",
 										img: "/images/vue-video-player-npm.png",
 									},
 									{
@@ -779,7 +787,7 @@ export default function Home() {
 										year: "2026",
 										href: "https://www.npmjs.com/package/@glitchlab/accessify",
 										title: "@glitchlab/accessify",
-										desc: "Free, open-source accessibility widget for the modern web — font sizing, color modes, and a WCAG scanner. MIT-licensed.",
+										desc: "MIT-licensed accessibility widget with font sizing, color modes, dyslexia aids, keyboard navigation, and a built-in WCAG scanner. 4,300+ downloads on npm.",
 										img: "/images/accessify-npm.png",
 									},
 									{
@@ -789,6 +797,12 @@ export default function Home() {
 										desc: "Live demo and playground for the Accessify widget — interactive showcase of font sizing, color contrast, dyslexia aids, and keyboard navigation.",
 										img: "/images/accessify.png",
 									},
+									{
+										year: "2026",
+										href: "https://github.com/im-fahad/OwnSpace",
+										title: "OwnSpace",
+										desc: "Free, offline SwiftUI Mac cleaner for caches, logs, Xcode leftovers, and package caches, with per-item sizes.",
+									},
 								].map((pkg) => (
 									<li
 										key={pkg.title}
@@ -796,16 +810,19 @@ export default function Home() {
 									>
 										<div className="group relative grid gap-4 pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
 											<div className={projectExt} />
-											<Image
-												alt={pkg.title}
-												loading="lazy"
-												width="200"
-												height="48"
-												decoding="async"
-												className="z-10 col-span-2 rounded border border-neutral-100/10 transition group-hover:border-neutral-100/25 sm:col-span-2 !h-auto aspect-[16/8] object-cover object-left-top"
-												src={pkg.img}
-											/>
-											<div className="z-10 col-span-6">
+											{pkg.img && (
+												<Image
+													alt={pkg.title}
+													loading="lazy"
+													width="200"
+													height="48"
+													decoding="async"
+													className="z-10 col-span-2 rounded border border-neutral-100/10 transition group-hover:border-neutral-100/25 sm:col-span-2 !h-auto aspect-[16/8] object-cover object-left-top"
+													src={pkg.img}
+												/>
+											)}
+											{/* Without an image, start in column 3 so the text lines up with the other cards. */}
+											<div className={`z-10 col-span-6 ${pkg.img ? "" : "sm:col-start-3"}`}>
 												<p className="-mt-1 text-sm font-semibold leading-6 text-neutral-300">
 													{pkg.year}
 												</p>
