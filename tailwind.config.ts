@@ -1,6 +1,9 @@
 import type {Config} from "tailwindcss";
 
 const config: Config = {
+    // The /editorial page switches themes by putting "dark" on <html> (system
+    // setting by default, or the visitor's choice). No other page uses dark:.
+    darkMode: "class",
     content: [
         "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
         "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -18,6 +21,8 @@ const config: Config = {
                 Roboto: ["Roboto", "sans-serif"],
                 Raleway: ["Raleway", "sans-serif"],
                 mdi: ["Material Design Icons"],
+                // Instrument Serif, loaded with next/font by the /editorial page.
+                display: ["var(--font-display)", "ui-serif", "Georgia", "serif"],
             },
             boxShadow: {
                 wrapper: "1px 2px 20px"
@@ -86,6 +91,18 @@ const config: Config = {
                     DEFAULT: '#0c0c0c',
                     surface: '#171717',
                     raised: '#262626'
+                },
+                // Editorial theme (/editorial): RGB triplets set as CSS variables in
+                // tailwind.css, with light values on :root and dark ones on html.dark.
+                ed: {
+                    paper: 'rgb(var(--ed-paper) / <alpha-value>)',
+                    surface: 'rgb(var(--ed-surface) / <alpha-value>)',
+                    mat: 'rgb(var(--ed-mat) / <alpha-value>)',
+                    ink: 'rgb(var(--ed-ink) / <alpha-value>)',
+                    'ink-2': 'rgb(var(--ed-ink-2) / <alpha-value>)',
+                    muted: 'rgb(var(--ed-muted) / <alpha-value>)',
+                    line: 'rgb(var(--ed-line) / <alpha-value>)',
+                    accent: 'rgb(var(--ed-accent) / <alpha-value>)'
                 },
                 // Matte deep red surface tones used by the /red landing page
                 'matte-red': {

@@ -24,3 +24,94 @@
         @apply font-light
     }
 }
+
+/* ─── Editorial page (/editorial) ─────────────────────────────────────────────
+   Colors are RGB triplets so Tailwind's `ed-*` colors can take an opacity.
+   Light values sit on :root; the inline script at the top of the page puts
+   "dark" on <html> before first paint, from the visitor's saved choice or
+   their system setting. Everything below is plain CSS (outside @layer) so
+   Tailwind never drops it, and the selectors are kept weak on purpose:
+   utility classes must still win over them. */
+:root {
+    --ed-paper: 250 250 248;
+    --ed-surface: 255 255 255;
+    --ed-mat: 238 238 235;
+    --ed-ink: 24 24 27;
+    --ed-ink-2: 63 63 70;
+    --ed-muted: 113 113 122;
+    --ed-line: 226 226 222;
+    --ed-accent: 15 118 110;
+}
+
+html.dark {
+    --ed-paper: 11 11 12;
+    --ed-surface: 20 20 22;
+    --ed-mat: 24 24 27;
+    --ed-ink: 237 237 237;
+    --ed-ink-2: 190 190 198;
+    --ed-muted: 142 142 152;
+    --ed-line: 41 41 45;
+    --ed-accent: 94 234 212;
+    color-scheme: dark;
+}
+
+/* The page sets its own background, but overscroll shows the body's. */
+body:has(.ed) {
+    background-color: rgb(var(--ed-paper));
+}
+
+/* The global base colors every heading and link white and makes paragraphs
+   light; on this page they inherit. :is() keeps the specificity at one
+   element, so it beats the global `a` rule by order and loses to utilities. */
+:where(.ed) :is(h1, h2, h3, h4, h5, h6, a) {
+    color: inherit;
+}
+
+:where(.ed) p {
+    font-weight: inherit;
+}
+
+:where(.ed) ::selection {
+    background-color: rgb(var(--ed-accent) / 0.22);
+}
+
+:where(.ed) :is(a, button):focus-visible {
+    outline: 2px solid rgb(var(--ed-accent));
+    outline-offset: 3px;
+}
+
+/* Theme switch: colors fade for a moment instead of snapping. */
+html.ed-theming :where(.ed),
+html.ed-theming :where(.ed) * {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease !important;
+}
+
+@keyframes ed-rise {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Hero: a short staggered entrance on load (CSS only, no JavaScript). */
+    .ed-rise {
+        animation: ed-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        animation-delay: var(--ed-delay, 0ms);
+    }
+
+    /* Further down: blocks rise as they scroll into view, done once their top
+       is 160px inside the viewport whatever their height. Browsers without
+       scroll-driven animations simply show them. */
+    @supports (animation-timeline: view()) {
+        .ed-reveal {
+            animation: ed-rise linear both;
+            animation-timeline: view();
+            animation-range: entry 0px entry 160px;
+        }
+    }
+}

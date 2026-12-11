@@ -259,26 +259,36 @@ const openSource: OpenSourceProject[] = [
 ];
 
 // ─── Data: freelance ──────────────────────────────────────────────────────────
+// Each entry is "what the product is: what I did", kept to one printed line so
+// the résumé stays on two A4 pages. Same order and work as the home page and
+// resume-freelance; Floatpic's product line is from its own site.
 const freelance: FreelanceProject[] = [
-    {
-        name: "AI or NOT",
-        url: "https://www.aiornot.com/",
-        text: "AI-generated content detection SaaS: launched the PayPal premium subscription flow, added CSV report export, and fixed critical bugs across the React codebase.",
-        tech: ["Next.js", "TypeScript", "AWS Amplify"],
-    },
     {
         name: "Traders Connect",
         url: "https://tradersconnect.com/",
-        text: "Redesigned the trading-management UI (copy-trading dashboard, performance analytics, broker comparison) and integrated real-time account data and execution flows over REST APIs.",
+        text: "Copy-trading platform: redesigned the dashboard, analytics, and broker comparison, with real-time account data.",
         tech: ["Next.js", "TypeScript", "Tailwind CSS"],
+    },
+    {
+        name: "AI or NOT",
+        url: "https://www.aiornot.com/",
+        text: "AI-generated content detection SaaS: launched the PayPal premium subscription flow and added CSV report export.",
+        tech: ["Next.js", "TypeScript", "AWS Amplify"],
+    },
+    {
+        name: "Floatpic",
+        url: "https://floatpic.com/",
+        text: "Online store for art printed on glass: built the end-to-end PayPal checkout, from cart to order confirmation.",
+        tech: ["Next.js", "TypeScript", "AWS Amplify"],
     },
 ];
 
 // ─── Print rules (scoped to this page) ────────────────────────────────────────
 // Global base styles give the body a dark background, so force white on paper,
 // and hide the site-wide Accessify widget, which has no print styles of its own.
+// 10mm top and bottom (12mm before Floatpic was added) keeps it on two pages.
 const printCss = `
-@page { size: A4; margin: 12mm 14mm; }
+@page { size: A4; margin: 10mm 14mm; }
 @media print {
     html, body { background: #fff !important; }
     .accessify-root, .accessify-trigger, .accessify-panel { display: none !important; }

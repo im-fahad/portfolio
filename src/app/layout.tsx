@@ -10,7 +10,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({children,}: Readonly<{ children: React.ReactNode; }>) {
     return (
-        <html lang="en">
+        // The /editorial page sets its theme class on <html> before React loads.
+        <html lang="en" suppressHydrationWarning>
         <body>
             {children}
             <Accessify/>
