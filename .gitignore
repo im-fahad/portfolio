@@ -9,6 +9,10 @@
 .pnp.js
 .yarn/install-state.gz
 
+# this repo uses pnpm (pnpm-lock.yaml); keep other lockfiles out
+package-lock.json
+yarn.lock
+
 # testing
 /coverage
 
