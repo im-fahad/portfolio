@@ -3,20 +3,13 @@
 // copy-email button. Content lives in ./content.ts.
 import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
-import { Instrument_Serif } from "next/font/google";
-import {
-    mdiArrowTopRight,
-    mdiEmailOutline,
-    mdiGithub,
-    mdiGitlab,
-    mdiLinkedin,
-    mdiNpm,
-    mdiTrayArrowDown,
-} from "@mdi/js";
+import { mdiArrowTopRight, mdiEmailOutline, mdiTrayArrowDown } from "@mdi/js";
 
 import avatar from "../../../public/images/avatar.jpg";
 import CopyEmail from "./CopyEmail";
 import Icon from "./Icon";
+import PackageName from "./PackageName";
+import { ArrowLink, PointText, external } from "./links";
 import ThemeToggle from "./ThemeToggle";
 import {
     jobs,
@@ -27,35 +20,15 @@ import {
     socials,
     stats,
     type Job,
-    type Link,
-    type Point,
     type Project,
-    type SocialLabel,
 } from "./content";
+import { display, sans } from "./fonts";
+import { socialIcons } from "./socialIcons";
 import { themeScript } from "./theme";
 
-// Self-hosted and preloaded by next/font. Next 14.1 has no metrics for this
-// font to build a size-matched fallback, so that step is switched off.
-const display = Instrument_Serif({
-    subsets: ["latin"],
-    weight: "400",
-    style: ["normal", "italic"],
-    variable: "--font-display",
-    display: "swap",
-    adjustFontFallback: false,
-});
-
-// Simple Icons' Medium mark; @mdi/js has none.
-const mdiMedium =
-    "M2.846 6.887c.03-.295-.083-.586-.303-.784l-2.24-2.7v-.403H7.26l5.378 11.795 4.728-11.795H24v.403l-1.917 1.837c-.165.126-.247.333-.213.538v13.498c-.034.204.048.411.213.538l1.871 1.837v.403h-9.412v-.403l1.939-1.882c.19-.19.19-.246.19-.538V8.69l-5.389 13.688h-.728L4.278 8.69v9.174c-.052.386.076.774.347 1.052l2.521 3.058v.404H0v-.404l2.521-3.058c.27-.279.39-.668.325-1.052V6.887z";
-
-const socialIcons: Record<SocialLabel, string> = {
-    GitHub: mdiGithub,
-    LinkedIn: mdiLinkedin,
-    npm: mdiNpm,
-    GitLab: mdiGitlab,
-    Medium: mdiMedium,
-};
+// A display heading: Inter Tight, semibold. The font is already tightly spaced,
+// so each size takes only a little negative tracking.
+const headline = "font-display font-semibold text-ed-ink";
 
 const sections = [
     { id: "work", label: "Work" },
@@ -67,7 +40,6 @@ const sections = [
 // ─── Shared styles ────────────────────────────────────────────────────────────
 const wrap = "mx-auto w-full max-w-[760px] px-6 sm:px-8";
 const section = "scroll-mt-20 pt-28 sm:pt-36";
-const external = { target: "_blank", rel: "noreferrer noopener" } as const;
 const buttonPrimary =
     "inline-flex items-center gap-2 rounded-full bg-ed-ink px-5 py-2.5 text-sm font-medium text-ed-paper transition-opacity hover:opacity-85";
 const buttonSecondary =
@@ -79,22 +51,10 @@ const yearColumn = "sm:w-[148px] sm:shrink-0";
 const delay = (ms: number) => ({ "--ed-delay": `${ms}ms` }) as CSSProperties;
 
 // ─── Pieces ───────────────────────────────────────────────────────────────────
-function ArrowLink({ link }: Readonly<{ link: Link }>) {
-    return (
-        <a href={link.url} {...external} className="group/link inline-flex items-center gap-1 font-medium text-ed-ink transition-colors hover:text-ed-accent">
-            {link.label}
-            <Icon
-                path={mdiArrowTopRight}
-                className="h-3.5 w-3.5 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 motion-reduce:transition-none"
-            />
-        </a>
-    );
-}
-
 function SectionHeading({ id, title, note }: Readonly<{ id: string; title: string; note?: ReactNode }>) {
     return (
         <div className="flex items-end justify-between gap-6 border-b border-ed-line pb-5">
-            <h2 id={id} className="font-display text-[36px] leading-none text-ed-ink sm:text-[42px]">{title}</h2>
+            <h2 id={id} className={`${headline} text-[26px] leading-none tracking-[-0.015em] sm:text-[30px]`}>{title}</h2>
             {note && <p className="pb-1 text-right text-sm text-ed-muted">{note}</p>}
         </div>
     );
@@ -131,7 +91,7 @@ function ProjectCard({ project }: Readonly<{ project: Project }>) {
 
             <div className="mt-7">
                 <p className="text-[12px] font-medium uppercase tracking-[0.09em] text-ed-muted">{project.meta}</p>
-                <h3 className="mt-3 font-display text-[30px] leading-[1.1] text-ed-ink sm:text-[36px]">
+                <h3 className={`mt-3 ${headline} text-balance text-[23px] leading-[1.2] tracking-[-0.01em] sm:text-[27px]`}>
                     <a href={primary.url} {...external} className="transition-colors hover:text-ed-accent">
                         {project.title}
                     </a>
@@ -142,7 +102,7 @@ function ProjectCard({ project }: Readonly<{ project: Project }>) {
                     {project.metrics.map((metric) => (
                         <div key={metric.label} className="flex flex-col-reverse justify-end gap-1.5">
                             <dt className="text-[13px] leading-snug text-ed-muted">{metric.label}</dt>
-                            <dd className="font-display text-[28px] leading-none text-ed-ink sm:text-[34px]">{metric.value}</dd>
+                            <dd className={`${headline} text-[24px] leading-none tracking-[-0.01em] sm:text-[28px]`}>{metric.value}</dd>
                         </div>
                     ))}
                 </dl>
@@ -157,18 +117,6 @@ function ProjectCard({ project }: Readonly<{ project: Project }>) {
                 </div>
             </div>
         </article>
-    );
-}
-
-function PointText({ point }: Readonly<{ point: Point }>) {
-    if (typeof point === "string") return <>{point}</>;
-    const label = point.url
-        ? <a href={point.url} {...external} className="underline decoration-ed-line underline-offset-4 transition-colors hover:decoration-ed-ink">{point.label}</a>
-        : point.label;
-    return (
-        <>
-            <span className="font-medium text-ed-ink">{label}</span>: {point.text}
-        </>
     );
 }
 
@@ -203,7 +151,7 @@ function JobRow({ job }: Readonly<{ job: Job }>) {
 // ─── Page ─────────────────────────────────────────────────────────────────────
 export default function Editorial() {
     return (
-        <div className={`ed ${display.variable} min-h-screen bg-ed-paper font-normal text-ed-ink antialiased`}>
+        <div className={`ed ${sans.variable} ${display.variable} min-h-screen bg-ed-paper font-ed font-normal text-ed-ink antialiased`}>
             {/* Sets the theme class before first paint. */}
             <script dangerouslySetInnerHTML={{ __html: themeScript }} />
 
@@ -256,9 +204,10 @@ export default function Editorial() {
                     <h1
                         id="hero-title"
                         style={delay(80)}
-                        className="ed-rise mt-10 font-display text-[46px] leading-[1.02] tracking-[-0.015em] text-ed-ink sm:mt-12 sm:text-[66px]"
+                        className={`ed-rise mt-10 ${headline} text-balance text-[36px] leading-[1.1] tracking-[-0.02em] sm:mt-12 sm:text-[52px] sm:leading-[1.06]`}
                     >
-                        I build <em className="italic">AI products</em> on web and mobile, from the prompt box to the billing page.
+                        I build AI products on web and mobile,{" "}
+                        <span className="text-ed-muted">from the prompt box to the billing page.</span>
                     </h1>
 
                     <p style={delay(160)} className="ed-rise mt-7 max-w-[600px] text-[17px] leading-[1.7] text-ed-ink-2">
@@ -299,7 +248,7 @@ export default function Editorial() {
                         {stats.map((stat) => (
                             <div key={stat.label} className="flex flex-col-reverse justify-end gap-2">
                                 <dt className="text-[13px] leading-snug text-ed-muted">{stat.label}</dt>
-                                <dd className="font-display text-[42px] leading-none text-ed-ink sm:text-[44px]">{stat.value}</dd>
+                                <dd className={`${headline} text-[32px] leading-none tracking-[-0.02em] sm:text-[36px]`}>{stat.value}</dd>
                             </div>
                         ))}
                     </dl>
@@ -323,12 +272,6 @@ export default function Editorial() {
                             <JobRow key={job.company} job={job} />
                         ))}
                     </ol>
-                    <p className="mt-8 text-sm">
-                        <a href={person.resume} download="Abdullah_Al_Fahad_Resume.pdf" className="group/link inline-flex items-center gap-2 font-medium text-ed-ink transition-colors hover:text-ed-accent">
-                            <Icon path={mdiTrayArrowDown} />
-                            Full résumé (PDF)
-                        </a>
-                    </p>
                 </section>
 
                 {/* ── Open source ── */}
@@ -338,7 +281,7 @@ export default function Editorial() {
                         {packages.map((pkg) => (
                             <li key={pkg.name} className="ed-reveal flex items-start justify-between gap-6 py-7 sm:gap-10">
                                 <div className="min-w-0">
-                                    <h3 className="font-mono text-[14px] font-semibold text-ed-ink">{pkg.name}</h3>
+                                    <h3 className="text-[16px] font-semibold tracking-tight text-ed-ink"><PackageName name={pkg.name} /></h3>
                                     <p className="mt-2 text-[15px] leading-[1.65] text-ed-ink-2">{pkg.text}</p>
                                     <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
                                         {pkg.links.map((link) => (
@@ -348,7 +291,7 @@ export default function Editorial() {
                                 </div>
                                 {pkg.downloads && (
                                     <p className="shrink-0 text-right">
-                                        <span className="font-display text-[28px] leading-none text-ed-ink sm:text-[34px]">{pkg.downloads}</span>
+                                        <span className={`${headline} text-[24px] leading-none tracking-[-0.01em] sm:text-[28px]`}>{pkg.downloads}</span>
                                         <span className="mt-1 block text-[13px] text-ed-muted">downloads</span>
                                     </p>
                                 )}
@@ -381,8 +324,9 @@ export default function Editorial() {
                 {/* ── Contact ── */}
                 <section id="contact" aria-labelledby="contact-title" className={section}>
                     <div className="ed-reveal">
-                        <h2 id="contact-title" className="font-display text-[46px] leading-[1.02] tracking-[-0.015em] text-ed-ink sm:text-[66px]">
-                            Building something with AI? <em className="italic text-ed-muted">Let&apos;s talk.</em>
+                        <h2 id="contact-title" className={`${headline} text-balance text-[36px] leading-[1.1] tracking-[-0.02em] sm:text-[52px] sm:leading-[1.06]`}>
+                            Building something with AI?{" "}
+                            <span className="text-ed-muted">Let&apos;s talk.</span>
                         </h2>
                         <p className="mt-6 max-w-[540px] text-[17px] leading-[1.7] text-ed-ink-2">
                             Email is the best way to reach me. I&apos;m in Dhaka (UTC+6) and have worked with teams in

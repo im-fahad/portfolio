@@ -2,12 +2,16 @@
 // (src/app/resume-v6/page.tsx), which notes where each one was checked:
 //   - npm downloads are all-time totals rounded down (2,800 + 1,900 + 4,300 = 9,000)
 //   - 1,200+ IDEEZA commits co-authored with Claude Code since May 2026
-//   - OwnDesk: 300 tests, and all 65 of its commits co-authored with Claude Code
+//   - OwnDesk 0.5.0 (Dec 2026): 333 unit tests in its README's test table plus 5
+//     simulator UI tests, and all 70 of its commits co-authored with Claude Code
+//   - OwnSpace 0.1.0 (Dec 2026): 54 tests; its six cleanup categories and five
+//     organizer screens are the ones its README lists
 //   - Accessify's profiles, languages and zero dependencies are from its playground
 import type { StaticImageData } from "next/image";
 
 import ideezaShot from "../../../public/images/ideeza.png";
 import owndeskShot from "../../../public/images/owndesk.png";
+import ownspaceShot from "../../../public/images/ownspace.png";
 import accessifyPanel from "../../../public/images/accessify-panel.png";
 
 export const person = {
@@ -91,15 +95,19 @@ export const projects: Project[] = [
         title: "Private remote desktop for your own Macs, with nothing in between",
         summary:
             "Control a Mac from another Mac, an Android phone or an iPhone, with no account, no cloud and " +
-            "no open ports. Every session is end-to-end encrypted over WebRTC, and every message that sets " +
-            "one up is signed by a key that never leaves its device. Built agent-first with Claude Code.",
+            "no open ports. Sessions are end-to-end encrypted over WebRTC and set up with keys that never " +
+            "leave their device. New in 0.5: pick any of a Mac's displays, drag windows from a phone, and a " +
+            "key bar for the keys a phone lacks, beside a built-in SSH terminal and clipboard sync.",
         metrics: [
             { value: "3", label: "platforms: macOS, Android, iOS" },
-            { value: "300", label: "automated tests" },
+            { value: "330+", label: "automated tests" },
             { value: "100%", label: "commits with Claude Code" },
         ],
         tech: ["Swift", "Kotlin", "TypeScript", "WebRTC", "SSH"],
-        links: [{ label: "GitHub", url: "https://github.com/im-fahad/OwnDesk" }],
+        links: [
+            { label: "GitHub", url: "https://github.com/im-fahad/OwnDesk" },
+            { label: "Download", url: "https://github.com/im-fahad/OwnDesk/releases/latest" },
+        ],
         image: owndeskShot,
         frame: "screen",
         alt: "The OwnDesk Mac app showing another Mac's desktop over a direct LAN connection at 11 ms.",
@@ -107,6 +115,33 @@ export const projects: Project[] = [
         tint:
             "radial-gradient(90% 90% at 90% 0%, rgb(251 146 60 / 0.38), transparent 70%)," +
             "radial-gradient(80% 80% at 0% 100%, rgb(59 130 246 / 0.22), transparent 70%)",
+    },
+    {
+        name: "OwnSpace",
+        meta: "OwnSpace · Open source · 2026",
+        title: "A free, offline Mac cleaner and file organizer, with undo for every step",
+        summary:
+            "Smart Scan finds caches, logs, Xcode and package-manager leftovers, and counts only the space " +
+            "you really get back. Everything goes to the Trash first, and History can put it back. It also " +
+            "finds duplicates and files photos by date, by the app or phone they came from, or by the people " +
+            "in them, grouping faces on the Mac with Apple's Vision. No account, no network access.",
+        metrics: [
+            { value: "6", label: "cleanup categories" },
+            { value: "5", label: "file organizers" },
+            { value: "54", label: "automated tests" },
+        ],
+        tech: ["Swift", "SwiftUI", "AppKit", "Vision"],
+        links: [
+            { label: "GitHub", url: "https://github.com/im-fahad/OwnSpace" },
+            { label: "Download", url: "https://github.com/im-fahad/OwnSpace/releases/latest" },
+        ],
+        image: ownspaceShot,
+        frame: "screen",
+        alt: "OwnSpace's Smart Scan: 22.9 GB can be cleaned, split into Cleanup, Developer and Trash, with the largest items listed above a Clean button.",
+        focus: "object-top",
+        tint:
+            "radial-gradient(90% 90% at 90% 0%, rgb(99 102 241 / 0.42), transparent 70%)," +
+            "radial-gradient(80% 80% at 0% 100%, rgb(45 212 191 / 0.22), transparent 70%)",
     },
     {
         name: "Accessify",
@@ -271,11 +306,6 @@ export const packages: Package[] = [
             { label: "npm", url: "https://www.npmjs.com/package/@glitchlab/vue-video-player" },
             { label: "Live demo", url: "https://video-player-playgraound.vercel.app/" },
         ],
-    },
-    {
-        name: "OwnSpace",
-        text: "Free, offline SwiftUI Mac cleaner for caches, logs and Xcode leftovers.",
-        links: [{ label: "GitHub", url: "https://github.com/im-fahad/OwnSpace" }],
     },
 ];
 

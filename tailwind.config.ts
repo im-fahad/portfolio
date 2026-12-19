@@ -1,8 +1,8 @@
 import type {Config} from "tailwindcss";
 
 const config: Config = {
-    // The /editorial page switches themes by putting "dark" on <html> (system
-    // setting by default, or the visitor's choice). No other page uses dark:.
+    // The /editorial and /pro pages switch themes by putting "dark" on <html>
+    // (system setting by default, or the visitor's choice). No other page uses dark:.
     darkMode: "class",
     content: [
         "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -21,8 +21,11 @@ const config: Config = {
                 Roboto: ["Roboto", "sans-serif"],
                 Raleway: ["Raleway", "sans-serif"],
                 mdi: ["Material Design Icons"],
-                // Instrument Serif, loaded with next/font by the /editorial page.
-                display: ["var(--font-display)", "ui-serif", "Georgia", "serif"],
+                // The /editorial page's type, both loaded there with next/font:
+                // Inter for text, Inter Tight (Inter drawn for large sizes) for
+                // headings and figures.
+                ed: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+                display: ["var(--font-display)", "var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
             },
             boxShadow: {
                 wrapper: "1px 2px 20px"

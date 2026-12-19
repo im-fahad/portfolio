@@ -13,6 +13,8 @@
 //   - IDEEZA web (Next.js) and mobile (React Native / Expo) commit history
 //   - 1,290 commits co-authored with Claude Code since May 2026 (654 web, 636 mobile)
 //   - 997 test cases in the 63 mobile test files written for the app
+//   - OwnDesk: 333 unit tests and 5 simulator UI tests at 0.5.0; OwnSpace 0.1.0
+//     cleans and organizes (duplicates, photos by date, source and face)
 // Resume v4 and v5 are left unchanged.
 
 import type { Metadata } from "next";
@@ -231,7 +233,7 @@ const openSource: OpenSourceProject[] = [
     {
         name: "OwnDesk",
         url: "https://github.com/im-fahad/OwnDesk",
-        text: "End-to-end encrypted WebRTC remote desktop for your own Macs, from a Mac, Android phone, or iPhone, with no account, cloud, or open ports. Built agent-first with Claude Code in Swift, Kotlin, and TypeScript; 300 tests.",
+        text: "End-to-end encrypted WebRTC remote desktop for your own Macs, from a Mac, Android phone, or iPhone, with no account, cloud, or open ports. Built agent-first with Claude Code in Swift, Kotlin, and TypeScript; 330+ tests.",
     },
     {
         name: "@glitchlab/react-video-player",
@@ -254,7 +256,7 @@ const openSource: OpenSourceProject[] = [
     {
         name: "OwnSpace",
         url: "https://github.com/im-fahad/OwnSpace",
-        text: "Free, offline SwiftUI Mac cleaner for caches, logs, Xcode leftovers, and package caches, with per-item sizes.",
+        text: "Free, offline SwiftUI Mac cleaner and file organizer: caches, Xcode leftovers, duplicates, and photos by face.",
     },
 ];
 
