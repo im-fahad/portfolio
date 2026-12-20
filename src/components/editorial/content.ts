@@ -19,7 +19,8 @@ export const person = {
     title: "Senior Software Engineer, AI Products",
     location: "Dhaka, Bangladesh",
     email: "abdullahalfahad.bd@gmail.com",
-    // Still the v5 PDF until the v6 one is exported from /resume-v6.
+    // Exported from /resume-v6 (print to PDF, A4, two pages). Re-export it
+    // whenever that page changes.
     resume: "/abdullah_al_fahad_resume.pdf",
 };
 
