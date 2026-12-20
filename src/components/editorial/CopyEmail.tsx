@@ -5,9 +5,13 @@ import { mdiCheck, mdiContentCopy } from "@mdi/js";
 
 import Icon from "./Icon";
 
+const editorialStyle =
+    "inline-flex items-center gap-2 rounded-full border border-ed-line px-5 py-2.5 text-sm font-medium text-ed-ink transition-colors hover:border-ed-ink/30 hover:bg-ed-ink/[0.03]";
+
 // Copies the address for visitors without a mail app set up. Hidden until
-// mounted, since it does nothing without JavaScript.
-export default function CopyEmail({ email }: Readonly<{ email: string }>) {
+// mounted, since it does nothing without JavaScript. Styled for the editorial
+// page unless another page passes its own className.
+export default function CopyEmail({ email, className = editorialStyle }: Readonly<{ email: string; className?: string }>) {
     const [mounted, setMounted] = useState(false);
     const [copied, setCopied] = useState(false);
     const timer = useRef<number>();
@@ -34,7 +38,7 @@ export default function CopyEmail({ email }: Readonly<{ email: string }>) {
         <button
             type="button"
             onClick={copy}
-            className="inline-flex items-center gap-2 rounded-full border border-ed-line px-5 py-2.5 text-sm font-medium text-ed-ink transition-colors hover:border-ed-ink/30 hover:bg-ed-ink/[0.03]"
+            className={className}
         >
             <Icon path={copied ? mdiCheck : mdiContentCopy} className="h-4 w-4" />
             <span aria-live="polite">{copied ? "Copied" : "Copy email"}</span>

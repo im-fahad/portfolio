@@ -19,6 +19,7 @@ const morphAt = ["experience", "opensource"];
 export default function ThreePage() {
     return (
         <Landing
+            forceDark
             spotlight={false}
             background={<ParticleBackground morphAt={morphAt} anchorId="intro" />}
         />

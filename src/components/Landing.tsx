@@ -1,12 +1,23 @@
 "use client"
 import Image from "next/image";
 import Icon from "@mdi/react";
-import { mdiEmailOutline, mdiGithub, mdiGitlab, mdiLinkedin, mdiNpm, mdiOpenInNew } from "@mdi/js";
+import { mdiEmailOutline, mdiGithub, mdiGitlab, mdiLinkedin, mdiNpm, mdiOpenInNew, mdiSailBoat } from "@mdi/js";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { person, stats } from "@/components/editorial/content";
+import CopyEmail from "@/components/editorial/CopyEmail";
+import ThemeToggle from "@/components/editorial/ThemeToggle";
+import { themeScriptFor } from "@/components/editorial/theme";
+
+// Dark unless the visitor has picked light (on this page, /editorial or /pro).
+const themeScript = themeScriptFor("dark");
 
 const mdiMedium =
 	"M2.846 6.887c.03-.295-.083-.586-.303-.784l-2.24-2.7v-.403H7.26l5.378 11.795 4.728-11.795H24v.403l-1.917 1.837c-.165.126-.247.333-.213.538v13.498c-.034.204.048.411.213.538l1.871 1.837v.403h-9.412v-.403l1.939-1.882c.19-.19.19-.246.19-.538V8.69l-5.389 13.688h-.728L4.278 8.69v9.174c-.052.386.076.774.347 1.052l2.521 3.058v.404H0v-.404l2.521-3.058c.27-.279.39-.668.325-1.052V6.887z";
+
+// The current résumé. The PDF in /public is still v5, so link the v6 page,
+// which has its own print-to-PDF button.
+const resumeHref = "/resume-v6";
 
 // The homepage, shared by "/" and the "/three" prototype.
 interface LandingProps {
@@ -15,48 +26,60 @@ interface LandingProps {
     // The soft white glow that follows the cursor. Off when the background
     // has its own cursor effect, so the page keeps a single one.
     spotlight?: boolean;
+    // Always dark, with no theme switch: for a background drawn for a dark page.
+    forceDark?: boolean;
 }
 
-export default function Landing({ background, spotlight = true }: Readonly<LandingProps>) {
-    let [activeSection, setActiveSection] = useState('about');
-
-    const initFocus = () => {
-        const focus = document.getElementById("pointer");
-        // @ts-ignore
-        focus.style.background = `radial-gradient(600px at ${50}px ${50}px, rgba(255, 255, 255, 0.06), transparent 80%)`;
-
-        document.addEventListener("mousemove", function (e) {
-            let x: number = e.pageX;
-            let y: number = e.pageY;
-            // @ts-ignore
-            focus.style.background = `radial-gradient(600px at ${x}px ${y}px, rgba(255, 255, 255, 0.06), transparent 80%)`;
-        })
-    }
-
-    const setIntersectionObserver = () => {
-        let sections = document.querySelectorAll(`section[id]`)
-
-        const observerOptions = {
-            root: null,
-            rootMargin: '-20% 0px -60% 0px',
-            threshold: 0,
-        };
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    setActiveSection(entry.target.id);
-                }
-            });
-        }, observerOptions);
-
-        Array.from(sections).forEach((section) => {
-            section && observer.observe(section);
-        });
-    }
+export default function Landing({ background, spotlight = true, forceDark = false }: Readonly<LandingProps>) {
+    const [activeSection, setActiveSection] = useState("about");
+    const pointerRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        if (spotlight) initFocus();
-        setIntersectionObserver()
+        const cleanups: (() => void)[] = [];
+
+        // The soft glow follows the cursor.
+        const pointer = pointerRef.current;
+        if (spotlight && pointer) {
+            const paint = (x: number, y: number) => {
+                pointer.style.background = `radial-gradient(600px at ${x}px ${y}px, var(--lp-glow), transparent 80%)`;
+            };
+            const onMove = (e: MouseEvent) => paint(e.pageX, e.pageY);
+            paint(50, 50);
+            document.addEventListener("mousemove", onMove);
+            cleanups.push(() => document.removeEventListener("mousemove", onMove));
+        }
+
+        // Highlights the nav item of the section in a band across the upper
+        // part of the viewport, the lowest one if two share it. The last
+        // section is too short to reach that band, so it takes over once the
+        // page is scrolled to the bottom.
+        const sections = Array.from(document.querySelectorAll("section[id]"));
+        const inBand = new Set<string>();
+        const update = () => {
+            const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+            const current = atBottom
+                ? sections[sections.length - 1]
+                : [...sections].reverse().find((section) => inBand.has(section.id));
+            if (current) setActiveSection(current.id);
+        };
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) inBand.add(entry.target.id);
+                    else inBand.delete(entry.target.id);
+                });
+                update();
+            },
+            { root: null, rootMargin: "-20% 0px -60% 0px", threshold: 0 },
+        );
+        sections.forEach((section) => observer.observe(section));
+        window.addEventListener("scroll", update, { passive: true });
+        cleanups.push(() => {
+            observer.disconnect();
+            window.removeEventListener("scroll", update);
+        });
+
+        return () => cleanups.forEach((cleanup) => cleanup());
     }, [spotlight]);
 
     // Smoothly scrolls to a section, with a small top offset so the heading
@@ -70,20 +93,38 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
         setActiveSection(id);
     };
 
-    // ─── Matte black palette ──────────────────────────────────────────────────
-    // bg matte · surfaces matte-surface / matte-raised · accent neutral-100 (soft white)
+    // ─── Palette ──────────────────────────────────────────────────────────────
+    // lp-* colors follow the theme (tailwind.css): matte black and soft whites
+    // in dark, warm paper and near-blacks in light.
     const skillsWrap = "mt-2 flex flex-wrap";
     const skillItem = "mr-1.5 mt-2";
-    const skillPill = "flex items-center rounded-full px-3 py-1 text-xs font-medium leading-5 bg-neutral-100/5 text-neutral-300 ring-1 ring-inset ring-neutral-100/10";
-    const skillPillExt = "flex items-center rounded-full px-3 py-1 text-xs font-medium leading-5 bg-neutral-100/[0.03] text-neutral-300 ring-1 ring-inset ring-neutral-100/5";
+    const skillPill = "flex items-center rounded-full px-3 py-1 text-xs font-medium leading-5 bg-lp-ink-1/5 text-lp-ink-3 ring-1 ring-inset ring-lp-ink-1/10";
+    const skillPillExt = "flex items-center rounded-full px-3 py-1 text-xs font-medium leading-5 bg-lp-ink-1/[0.03] text-lp-ink-3 ring-1 ring-inset ring-lp-ink-1/5";
 
-    const expExt = "absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-neutral-100/[0.04] lg:group-hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] lg:group-hover:drop-shadow-lg";
-    const projectExt = "absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-neutral-100/[0.04] lg:group-hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] lg:group-hover:drop-shadow-lg";
-    const linkTitle = "inline-flex items-baseline font-medium leading-tight text-neutral-100 hover:text-white focus-visible:text-white text-base";
+    const expExt = "absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-lp-ink-1/[0.04] lg:group-hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] lg:group-hover:drop-shadow-lg";
+    const projectExt = "absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-lp-ink-1/[0.04] lg:group-hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] lg:group-hover:drop-shadow-lg";
+    const linkTitle = "inline-flex items-baseline font-medium leading-tight text-lp-ink-1 hover:text-lp-strong focus-visible:text-lp-strong text-base";
     const linkIcon = "inline-block h-4 w-4 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 group-focus-visible/link:-translate-y-1 group-focus-visible/link:translate-x-1 motion-reduce:transition-none ml-1 translate-y-px mb-1";
-    const itemDesc = "mt-2 text-sm leading-normal text-neutral-300";
-    const sectionTitle = "text-sm font-bold uppercase tracking-widest text-neutral-200";
-    const stickyBar = "sticky top-0 z-20 -mx-6 mb-4 w-screen bg-matte/80 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:mb-9 lg:bg-transparent lg:backdrop-blur-none";
+    const itemDesc = "mt-2 text-sm leading-normal text-lp-ink-3";
+    const sectionTitle = "text-sm font-bold uppercase tracking-widest text-lp-ink-2";
+    // Below lg the bar spans the viewport whatever the container's width: the
+    // negative margin reaches the screen edges, the padding brings the heading
+    // back in line with the content.
+    // Floating options: a glass drawer docked to the right edge of the screen,
+    // sliding in from outside on load. Hovering pulls it out to show labels.
+    // Centered on the edge from 1400px, where the gutter beside the text is
+    // wide enough; below that just above the accessibility button. The panel
+    // runs 16px past the edge (-mr-4) so its springy entrance never shows a gap.
+    const dockWrap = "fixed bottom-20 right-0 z-40 min-[1400px]:bottom-auto min-[1400px]:top-1/2 min-[1400px]:-translate-y-1/2";
+    const dockPanel = "lp-dock-in group/dock relative -mr-4 flex flex-col items-stretch gap-0.5 rounded-l-xl border-y border-l border-lp-ink-1/15 bg-lp-bg/40 py-1 pl-2 pr-[18px] shadow-[-8px_0_24px_-12px_rgb(0_0_0/0.35)] backdrop-blur-md";
+    const dockGrip = "absolute left-[3px] top-1/2 h-4 w-[2px] -translate-y-1/2 rounded-full bg-lp-ink-1/20 transition-opacity duration-300 group-hover/dock:opacity-0";
+    const dockDivider = "mx-1.5 h-px bg-lp-ink-1/10";
+    // Icon on the right, label growing out to its left.
+    const dockButton = "flex h-8 flex-row-reverse items-center justify-start rounded-lg px-2 text-lp-ink-2 transition duration-200 hover:bg-lp-ink-1/10 hover:text-lp-strong active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lp-ink-1/40 [&_svg]:h-[15px] [&_svg]:w-[15px] [&_svg]:shrink-0";
+    // Shown while the drawer is pulled out: on hover where there is a mouse
+    // (a tap on a phone just acts), or while a button has keyboard focus.
+    const dockLabel = "max-w-0 overflow-hidden whitespace-nowrap text-xs font-medium opacity-0 transition-all duration-300 ease-out motion-reduce:transition-none [@media(hover:hover)]:group-hover/dock:max-w-[12rem] [@media(hover:hover)]:group-hover/dock:pr-2 [@media(hover:hover)]:group-hover/dock:opacity-100 group-has-[:focus-visible]/dock:max-w-[12rem] group-has-[:focus-visible]/dock:pr-2 group-has-[:focus-visible]/dock:opacity-100";
+    const stickyBar = "sticky top-0 z-20 mx-[calc(50%-50vw)] mb-4 w-screen bg-lp-bg/80 px-[calc(50vw-50%)] py-5 backdrop-blur lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:mb-9 lg:bg-transparent lg:backdrop-blur-none";
 
     // Hero skill pills, in the order of resume v6: core stack first, then the
     // supporting stack in the fainter pill.
@@ -94,11 +135,13 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
     const secondarySkills = ["Vue.js", "Nuxt.js", "WebRTC", "Swift", "Kotlin"];
 
     return (
-		<main className="relative w-full h-full min-h-screen bg-matte text-neutral-300">
+		<main className={`lp ${forceDark ? "lp-dark" : ""} relative w-full h-full min-h-screen overflow-x-clip bg-lp-bg text-lp-ink-3`}>
+			{/* Sets the theme before first paint: dark unless the visitor chose light. */}
+			{!forceDark && <script dangerouslySetInnerHTML={{ __html: themeScript }} />}
 			{spotlight && (
 				<div
+					ref={pointerRef}
 					className="pointer-events-none fixed inset-0 z-30 transition duration-300 lg:absolute"
-					id="pointer"
 				/>
 			)}
 			{background}
@@ -109,13 +152,13 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 					className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-1/2 lg:flex-col lg:justify-between pt-10 lg:!py-24"
 				>
 					<div>
-						<h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+						<h1 className="text-4xl font-bold tracking-tight text-lp-strong sm:text-5xl">
 							<Link href="/">Abdullah Al Fahad</Link>
 						</h1>
-						<h2 className="mt-3 text-lg font-medium tracking-tight text-neutral-200 sm:text-xl">
+						<h2 className="mt-3 text-lg font-medium tracking-tight text-lp-ink-2 sm:text-xl">
 							Senior Software Engineer, AI Products
 						</h2>
-						<p className="mt-4 max-w-md leading-normal text-neutral-300">
+						<p className="mt-4 max-w-md leading-normal text-lp-ink-3">
 							8+ years shipping production web and mobile apps, now building AI
 							products. I work agent-first with Claude Code and Cursor, backed by
 							tests.
@@ -137,8 +180,8 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 							))}
 						</ul>
 						<Link
-							className="inline-flex items-baseline leading-tight text-neutral-300 hover:text-white focus-visible:text-white font-semibold text-base group/link mt-8"
-							href="/abdullah_al_fahad_resume.pdf"
+							className="inline-flex items-baseline leading-tight text-lp-ink-3 hover:text-lp-strong focus-visible:text-lp-strong font-semibold text-base group/link mt-8"
+							href={resumeHref}
 							target="_blank"
 							aria-label="View Full Resume (opens in a new tab)"
 						>
@@ -163,6 +206,7 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 									{ id: "projects", label: "Projects" },
 									{ id: "writing", label: "Writing" },
 									{ id: "opensource", label: "Open Source" },
+									{ id: "contact", label: "Contact" },
 								].map(({ id, label }) => {
 									const isActive = activeSection === id;
 									return (
@@ -173,10 +217,10 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 												onClick={(e) => handleNavClick(e, id)}
 											>
 												<span
-													className={`mr-4 h-px bg-neutral-700 transition-all group-hover:w-16 group-hover:bg-neutral-100 group-focus-visible:w-16 group-focus-visible:bg-neutral-100 motion-reduce:transition-none ${isActive ? "w-16 bg-neutral-100" : "w-8"}`}
+													className={`mr-4 h-px transition-all group-hover:w-16 group-hover:bg-lp-ink-1 group-focus-visible:w-16 group-focus-visible:bg-lp-ink-1 motion-reduce:transition-none ${isActive ? "w-16 bg-lp-ink-1" : "w-8 bg-lp-rule"}`}
 												/>
 												<span
-													className={`text-xs font-bold uppercase tracking-widest group-hover:text-neutral-100 group-focus-visible:text-neutral-100 ${isActive ? "text-neutral-100" : "text-neutral-400"}`}
+													className={`text-xs font-bold uppercase tracking-widest group-hover:text-lp-ink-1 group-focus-visible:text-lp-ink-1 ${isActive ? "text-lp-ink-1" : "text-lp-muted"}`}
 												>
 													{label}
 												</span>
@@ -187,14 +231,14 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 							</ul>
 						</nav>
 					</div>
-					<div>
+					<div className="ml-1 mt-8 flex items-center">
 						<ul
-							className="ml-1 mt-8 flex items-center"
+							className="flex items-center"
 							aria-label="Social media"
 						>
 							<li className="mr-5 text-xs shrink-0">
 								<Link
-									className="block text-neutral-300 hover:text-white transition-all"
+									className="block text-lp-ink-3 hover:text-lp-strong transition-all"
 									href="https://github.com/im-fahad"
 									target="_blank"
 									rel="noreferrer noopener"
@@ -209,7 +253,7 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 							</li>
 							<li className="mr-5 text-xs shrink-0">
 								<Link
-									className="block text-neutral-300 hover:text-white transition-all"
+									className="block text-lp-ink-3 hover:text-lp-strong transition-all"
 									href="https://www.linkedin.com/in/im-fahad/"
 									target="_blank"
 									rel="noreferrer noopener"
@@ -224,7 +268,7 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 							</li>
 							<li className="mr-5 text-xs shrink-0">
 								<Link
-									className="block text-neutral-300 hover:text-white transition-all"
+									className="block text-lp-ink-3 hover:text-lp-strong transition-all"
 									href="https://www.npmjs.com/~glitchlab"
 									target="_blank"
 									rel="noreferrer noopener"
@@ -239,7 +283,7 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 							</li>
 							<li className="mr-5 text-xs shrink-0">
 								<Link
-									className="block text-neutral-300 hover:text-white transition-all"
+									className="block text-lp-ink-3 hover:text-lp-strong transition-all"
 									href="https://gitlab.com/im-fahad"
 									target="_blank"
 									rel="noreferrer noopener"
@@ -254,7 +298,7 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 							</li>
 							<li className="mr-5 text-xs shrink-0">
 								<Link
-									className="block text-neutral-300 hover:text-white transition-all"
+									className="block text-lp-ink-3 hover:text-lp-strong transition-all"
 									href="https://al-fahad.medium.com"
 									target="_blank"
 									rel="noreferrer noopener"
@@ -269,7 +313,7 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 							</li>
 							<li className="mr-5 text-xs shrink-0">
 								<a
-									className="block text-neutral-300 hover:text-white transition-all"
+									className="block text-lp-ink-3 hover:text-lp-strong transition-all"
 									href="mailto:abdullahalfahad.bd@gmail.com"
 									aria-label="Email"
 									title="Email"
@@ -297,7 +341,7 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 							<h2 className={sectionTitle}>About</h2>
 						</div>
 						<div className="z-10 sm:col-span-6">
-							<p className="mb-4 text-neutral-200">
+							<p className="mb-4 text-lp-ink-2">
 								I&apos;m a Senior Software Engineer with 8+ years shipping production
 								web and mobile apps, now focused on AI products. At IDEEZA I build the
 								user-facing side of an agentic AI platform that turns product ideas
@@ -309,7 +353,9 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 								I work agent-first with Claude Code and Cursor, and back that speed
 								with tests: 1,200+ commits co-authored with Claude Code since May 2026,
 								and 900+ Jest tests on the IDEEZA mobile app. On my own time I build
-								native apps the same way, in Swift and Kotlin.
+								native apps the same way, in Swift and Kotlin: OwnDesk, a private
+								remote desktop for Macs, and OwnSpace, a Mac cleaner and file
+								organizer.
 								<br />
 								<br />
 								Before AI, I built WebRTC calling and live streaming, Web3 wallet
@@ -318,6 +364,15 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 								launch, mentored junior engineers, and own features end to end, with
 								hands-on backend experience in Node.js, Laravel, and Django.
 							</p>
+							{/* The same figures as the editorial page, from resume v6. */}
+							<dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-lp-ink-1/10 pt-8 sm:grid-cols-4">
+								{stats.map((stat) => (
+									<div key={stat.label} className="flex flex-col-reverse justify-end">
+										<dt className="mt-1 text-xs leading-snug text-lp-muted">{stat.label}</dt>
+										<dd className="text-2xl font-semibold tracking-tight text-lp-strong">{stat.value}</dd>
+									</div>
+								))}
+							</dl>
 						</div>
 					</section>
 
@@ -427,14 +482,14 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 										<div className="group relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
 											<div className={expExt} />
 											<header
-												className="z-10 mb-2 mt-1 text-xs font-semibold uppercase tracking-wide text-neutral-400 sm:col-span-2"
+												className="z-10 mb-2 mt-1 text-xs font-semibold uppercase tracking-wide text-lp-muted sm:col-span-2"
 												aria-label={exp.duration}
 											>
 												{exp.duration}
 											</header>
 											<div className="z-10 sm:col-span-6">
-												<h3 className="font-medium leading-snug text-neutral-200">
-													<div>
+												<h3 className="font-medium leading-snug text-lp-ink-2">
+													<span className="block">
 														<Link
 															className={`${linkTitle} group/link`}
 															href={exp.href}
@@ -453,15 +508,13 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 																</span>
 															</span>
 														</Link>
-													</div>
-													<div>
-														<div
-															className="text-neutral-300"
-															aria-hidden="true"
-														>
-															{exp.role}
-														</div>
-													</div>
+													</span>
+													<span
+														className="block text-lp-ink-3"
+														aria-hidden="true"
+													>
+														{exp.role}
+													</span>
 												</h3>
 												<p className={itemDesc}>{exp.desc}</p>
 												<ul
@@ -482,25 +535,6 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 									</li>
 								))}
 							</ol>
-
-							<div className="mt-12">
-								<Link
-									className="inline-flex items-baseline leading-tight text-neutral-300 hover:text-white focus-visible:text-white font-semibold text-base group/link"
-									href="/abdullah_al_fahad_resume.pdf"
-									target="_blank"
-									aria-label="View Full Resume (opens in a new tab)"
-								>
-									<span>
-										<span className="inline-block">
-											View Full Resume
-											<Icon
-												path={mdiOpenInNew}
-												className="inline-block h-4 w-4 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 group-focus-visible/link:-translate-y-1 group-focus-visible/link:translate-x-1 motion-reduce:transition-none ml-1 translate-y-px"
-											/>
-										</span>
-									</span>
-								</Link>
-							</div>
 						</div>
 					</section>
 
@@ -517,6 +551,7 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 								{[
 									{
 										href: "https://ideeza.com/",
+										label: "IDEEZA",
 										title: "IDEEZA Platform",
 										desc: "Agentic AI platform with 10,000+ active users that turns product ideas into hardware designs (circuits, 3D models, code) and secures the IP on-chain. Built the prompt-to-build flow on web and mobile, with results in an interactive 3D viewer, live AI job progress over WebSockets, the mobile AI Copilot, and usage-based credit billing.",
 										skills: [
@@ -529,8 +564,34 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 										],
 										img: "/images/ideeza.png",
 									},
+									// Figures as in editorial/content.ts: OwnDesk 0.5.0 has 333 unit
+									// tests plus 5 UI tests, all its commits co-authored with Claude
+									// Code; OwnSpace 0.1.0 has 54 tests.
+									{
+										href: "https://github.com/im-fahad/OwnDesk",
+										label: "Open source",
+										title: "OwnDesk",
+										desc: "Private remote desktop for your own Macs, from another Mac, an Android phone, or an iPhone, with no account, cloud, or open ports. Sessions are end-to-end encrypted over WebRTC. Version 0.5 adds picking any of a Mac's displays, dragging windows from a phone, and a key bar for the keys a phone lacks, beside an SSH terminal and clipboard sync. Built agent-first with Claude Code, with 330+ automated tests.",
+										skills: ["Swift", "Kotlin", "TypeScript", "WebRTC", "SSH"],
+										img: "/images/owndesk.png",
+										links: [
+											{ label: "Download", url: "https://github.com/im-fahad/OwnDesk/releases/latest" },
+										],
+									},
+									{
+										href: "https://github.com/im-fahad/OwnSpace",
+										label: "Open source",
+										title: "OwnSpace",
+										desc: "Free, offline Mac cleaner and file organizer. Smart Scan finds caches, logs, and Xcode and package-manager leftovers, and counts only the space you really get back; everything goes to the Trash first, and History can put it back. It also finds duplicates and files photos by date, source, or the people in them, using Apple's Vision on the Mac. 54 automated tests.",
+										skills: ["Swift", "SwiftUI", "AppKit", "Vision"],
+										img: "/images/ownspace.png",
+										links: [
+											{ label: "Download", url: "https://github.com/im-fahad/OwnSpace/releases/latest" },
+										],
+									},
 									{
 										href: "https://tradersconnect.com/",
+										label: "Freelance",
 										title: "Traders Connect",
 										desc: "Redesigned the full trading-management UI — copy-trading dashboard, performance analytics, and broker comparison. Integrated real-time account data and execution flows via updated REST APIs. Improved page load performance by optimizing component rendering and reducing unnecessary re-fetches.",
 										skills: ["Next.js", "TypeScript", "Tailwind CSS"],
@@ -538,6 +599,7 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 									},
 									{
 										href: "https://webaccess.ai/",
+										label: "UMR Labs",
 										title: "Webaccess",
 										desc: "Built a WCAG/ADA-compliant accessibility plugin in vanilla JavaScript — drop-in compatible with any host site. Designed reusable Next.js component library and integrated Laravel REST APIs with Next-Auth.",
 										skills: [
@@ -550,6 +612,7 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 									},
 									{
 										href: "http://178.128.209.181/",
+										label: "UMR Labs",
 										title: "Pintoe",
 										desc: "Delivered real-time audio/video calling and live streaming using WebRTC from scratch. Implemented WebSocket-driven live chat and PayPal checkout for premium plan upgrades.",
 										skills: [
@@ -564,6 +627,7 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 									},
 									{
 										href: "https://sentinelepgroup.com/",
+										label: "UMR Labs",
 										title: "Sentinel EP",
 										desc: "Architected the Vue.js + Tailwind CSS frontend from scratch and integrated it with a Laravel Blade backend for a security services platform.",
 										skills: ["Vue.js", "Vuex", "Tailwind CSS", "Laravel"],
@@ -571,6 +635,7 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 									},
 									{
 										href: "https://quantibly.com/",
+										label: "iQuantile",
 										title: "Quantibly",
 										desc: "Led the end-to-end Vue.js rewrite of a SaaS platform for 100+ non-profit clients, from planning through launch. Mentored 5+ junior engineers and integrated Django REST APIs for the fundraising, financial reporting, and donor engagement modules.",
 										skills: ["Vue.js", "Vuex", "Tailwind CSS", "Django"],
@@ -578,6 +643,7 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 									},
 									{
 										href: "https://crowdfundly.com/",
+										label: "Joules Labs",
 										title: "Crowdfundly",
 										desc: "Built a multi-tenant crowdfunding SaaS in Nuxt.js serving 10,000+ active clients, including the admin panel and a reusable component library. Shipped a companion WordPress plugin extending the SaaS to 1,000+ WordPress sites.",
 										skills: [
@@ -591,6 +657,7 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 									},
 									{
 										href: "https://www.aiornot.com/",
+										label: "Freelance",
 										title: "AI or NOT",
 										desc: "AI-generated content detection SaaS: launched the PayPal premium subscription flow, added CSV report export, and fixed critical bugs across the React codebase.",
 										skills: [
@@ -603,13 +670,15 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 									},
 									{
 										href: "https://floatpic.com/",
+										label: "Freelance",
 										title: "Floatpic",
-										desc: "Delivered feature additions and production bug fixes on a React-based image-sharing platform.",
+										desc: "Built the end-to-end PayPal checkout, from cart to order confirmation, for an online store that sells art printed on glass.",
 										skills: ["Next.js", "TypeScript", "AWS Amplify"],
 										img: "/images/floatpic.png",
 									},
 									{
 										href: "https://keeno.app/",
+										label: "Freelance",
 										title: "Keeno",
 										desc: "Built the eCommerce storefront in HTML/SCSS and converted it into reusable Laravel Blade templates. Ensured cross-browser compatibility and pixel-perfect implementation from Figma designs.",
 										skills: ["JavaScript", "jQuery", "SCSS", "Laravel"],
@@ -623,6 +692,9 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 										<div className="group relative grid gap-4 pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
 											<div className={projectExt} />
 											<div className="z-10 sm:order-2 sm:col-span-6">
+												<p className="mb-1 text-xs font-semibold uppercase tracking-wide text-lp-muted">
+													{project.label}
+												</p>
 												<h3>
 													<Link
 														className={`${linkTitle} group/link`}
@@ -644,6 +716,7 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 													</Link>
 												</h3>
 												<p className={itemDesc}>{project.desc}</p>
+												{project.links && <ExtraLinks links={project.links} />}
 
 												<ul
 													className={skillsWrap}
@@ -665,7 +738,7 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 												width="200"
 												height="48"
 												decoding="async"
-												className="rounded border border-neutral-100/10 transition group-hover:border-neutral-100/25 sm:order-1 sm:col-span-2 sm:translate-y-1 !h-auto aspect-[16/12] object-cover object-left-top"
+												className="rounded border border-lp-ink-1/10 transition group-hover:border-lp-ink-1/25 sm:order-1 sm:col-span-2 sm:translate-y-1 !h-auto aspect-[16/12] object-cover object-left-top"
 												src={project.img}
 											/>
 										</div>
@@ -723,11 +796,11 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 												width="200"
 												height="48"
 												decoding="async"
-												className="z-10 col-span-2 rounded border border-neutral-100/10 transition group-hover:border-neutral-100/25 sm:col-span-2 !h-auto aspect-[16/8] object-cover object-left-top"
+												className="z-10 col-span-2 rounded border border-lp-ink-1/10 transition group-hover:border-lp-ink-1/25 sm:col-span-2 !h-auto aspect-[16/8] object-cover object-left-top"
 												src={post.img}
 											/>
 											<div className="z-10 col-span-6">
-												<p className="-mt-1 text-sm font-semibold leading-6 text-neutral-300">
+												<p className="-mt-1 text-sm font-semibold leading-6 text-lp-ink-3">
 													{post.year}
 												</p>
 												<h3 className="-mt-1">
@@ -770,13 +843,18 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 							<ul className="group/list">
 								{/* Download figures are all-time npm totals from resume v6 (checked Dec 2026),
 								    rounded down so they stay true as the counts grow. OwnDesk and OwnSpace
-								    have no screenshot yet, so they render as text-only cards. */}
+								    are in Projects. */}
 								{[
 									{
 										year: "2026",
-										href: "https://github.com/im-fahad/OwnDesk",
-										title: "OwnDesk",
-										desc: "End-to-end encrypted WebRTC remote desktop for your own Macs, from a Mac, Android phone, or iPhone, with no account, cloud, or open ports. Built agent-first with Claude Code in Swift, Kotlin, and TypeScript; 300 tests.",
+										href: "https://www.npmjs.com/package/@glitchlab/accessify",
+										title: "@glitchlab/accessify",
+										desc: "MIT-licensed accessibility widget with font sizing, color modes, dyslexia aids, keyboard navigation, and a built-in WCAG scanner. It runs on this page: open it from the button in the corner. 4,300+ downloads on npm.",
+										img: "/images/accessify-npm.png",
+										links: [
+											{ label: "Live demo", url: "https://accessify-playground.vercel.app/" },
+											{ label: "Article", url: "https://al-fahad.medium.com/accessify-a-free-open-source-accessibility-widget-for-the-modern-web-960e52d4bdae" },
+										],
 									},
 									{
 										year: "2026",
@@ -784,6 +862,7 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 										title: "@glitchlab/react-video-player",
 										desc: "Lightweight HLS video player for React (~17 KB gzipped) with quality switching, captions, chapters, and thumbnail seek previews. 2,800+ downloads on npm.",
 										img: "/images/react-video-player-npm.png",
+										links: [{ label: "Live demo", url: "https://video-player-playgraound.vercel.app/" }],
 									},
 									{
 										year: "2026",
@@ -791,33 +870,7 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 										title: "@glitchlab/vue-video-player",
 										desc: "Vue 3 port of the player with the same API, built on the Composition API. 1,900+ downloads on npm.",
 										img: "/images/vue-video-player-npm.png",
-									},
-									{
-										year: "2026",
-										href: "https://video-player-playgraound.vercel.app/",
-										title: "Video Player Playground",
-										desc: "Live demo and playground showcasing both React and Vue video players with configurable props.",
-										img: "/images/video-player.png",
-									},
-									{
-										year: "2026",
-										href: "https://www.npmjs.com/package/@glitchlab/accessify",
-										title: "@glitchlab/accessify",
-										desc: "MIT-licensed accessibility widget with font sizing, color modes, dyslexia aids, keyboard navigation, and a built-in WCAG scanner. 4,300+ downloads on npm.",
-										img: "/images/accessify-npm.png",
-									},
-									{
-										year: "2026",
-										href: "https://accessify-playground.vercel.app/",
-										title: "Accessify Playground",
-										desc: "Live demo and playground for the Accessify widget — interactive showcase of font sizing, color contrast, dyslexia aids, and keyboard navigation.",
-										img: "/images/accessify.png",
-									},
-									{
-										year: "2026",
-										href: "https://github.com/im-fahad/OwnSpace",
-										title: "OwnSpace",
-										desc: "Free, offline SwiftUI Mac cleaner for caches, logs, Xcode leftovers, and package caches, with per-item sizes.",
+										links: [{ label: "Live demo", url: "https://video-player-playgraound.vercel.app/" }],
 									},
 								].map((pkg) => (
 									<li
@@ -826,20 +879,17 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 									>
 										<div className="group relative grid gap-4 pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
 											<div className={projectExt} />
-											{pkg.img && (
-												<Image
-													alt={pkg.title}
-													loading="lazy"
-													width="200"
-													height="48"
-													decoding="async"
-													className="z-10 col-span-2 rounded border border-neutral-100/10 transition group-hover:border-neutral-100/25 sm:col-span-2 !h-auto aspect-[16/8] object-cover object-left-top"
-													src={pkg.img}
-												/>
-											)}
-											{/* Without an image, start in column 3 so the text lines up with the other cards. */}
-											<div className={`z-10 col-span-6 ${pkg.img ? "" : "sm:col-start-3"}`}>
-												<p className="-mt-1 text-sm font-semibold leading-6 text-neutral-300">
+											<Image
+												alt={pkg.title}
+												loading="lazy"
+												width="200"
+												height="48"
+												decoding="async"
+												className="z-10 col-span-2 rounded border border-lp-ink-1/10 transition group-hover:border-lp-ink-1/25 sm:col-span-2 !h-auto aspect-[16/8] object-cover object-left-top"
+												src={pkg.img}
+											/>
+											<div className="z-10 col-span-6">
+												<p className="-mt-1 text-sm font-semibold leading-6 text-lp-ink-3">
 													{pkg.year}
 												</p>
 												<h3 className="-mt-1">
@@ -863,6 +913,7 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 													</Link>
 												</h3>
 												<p className={itemDesc}>{pkg.desc}</p>
+												<ExtraLinks links={pkg.links} />
 											</div>
 										</div>
 									</li>
@@ -871,11 +922,109 @@ export default function Landing({ background, spotlight = true }: Readonly<Landi
 						</div>
 					</section>
 
-					<footer className="max-w-md pb-16 text-sm text-neutral-400 sm:pb-0">
-						<p>Built with Next.js and Tailwind CSS, deployed on Vercel.</p>
+					<section
+						id="contact"
+						className="mb-16 scroll-mt-16 md:mb-24 lg:scroll-mt-24"
+						aria-labelledby="contact-title"
+					>
+						<div className={stickyBar}>
+							<h2 className={sectionTitle}>Contact</h2>
+						</div>
+						<p
+							id="contact-title"
+							className="text-balance text-3xl font-bold leading-tight tracking-tight text-lp-strong sm:text-4xl"
+						>
+							Building something with AI?{" "}
+							<span className="text-lp-faint">Let&apos;s talk.</span>
+						</p>
+						<p className="mt-4 max-w-lg leading-relaxed text-lp-ink-3">
+							Email is the best way to reach me. I&apos;m in Dhaka (UTC+6) and have worked
+							with teams in Japan, the US and Bangladesh.
+						</p>
+						<div className="mt-8 flex flex-wrap items-center gap-3">
+							<a
+								href={`mailto:${person.email}`}
+								className="inline-flex items-center gap-2 rounded-full bg-lp-ink-1 px-5 py-2.5 text-sm font-medium text-lp-bg transition-colors hover:bg-lp-strong"
+							>
+								<Icon path={mdiEmailOutline} className="h-4 w-4" />
+								{person.email}
+							</a>
+							<CopyEmail
+								email={person.email}
+								className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-lp-ink-2 ring-1 ring-inset ring-lp-ink-1/15 transition-colors hover:bg-lp-ink-1/5 hover:text-lp-strong hover:ring-lp-ink-1/30"
+							/>
+						</div>
+					</section>
+
+					<footer className="max-w-md pb-16 text-sm text-lp-muted sm:pb-0">
+						<p>
+							Rather explore?{" "}
+							<Link
+								className="font-medium text-lp-ink-2 hover:text-lp-strong focus-visible:text-lp-strong"
+								href="/play"
+							>
+								Sail between the islands of this portfolio
+							</Link>
+							.
+						</p>
 					</footer>
 				</div>
 			</div>
+
+			<div className={dockWrap} role="group" aria-label="Page options">
+				<div className={dockPanel}>
+					<span aria-hidden="true" className={dockGrip} />
+					{!forceDark && (
+						<>
+							<ThemeToggle
+								defaultTheme="dark"
+								nativeTitle={false}
+								className={`lp-spin-on-hover ${dockButton}`}
+							>
+								<span aria-hidden="true" className={dockLabel}>
+									<span className="dark:hidden">Dark mode</span>
+									<span className="hidden dark:inline">Light mode</span>
+								</span>
+							</ThemeToggle>
+							<span aria-hidden="true" className={dockDivider} />
+						</>
+					)}
+					<Link
+						href="/play"
+						aria-label="Play: sail between the islands of this portfolio"
+						className={`lp-rock-on-hover ${dockButton}`}
+					>
+						<Icon path={mdiSailBoat} size={0.625} />
+						<span aria-hidden="true" className={dockLabel}>Play: sail the islands</span>
+					</Link>
+				</div>
+			</div>
 		</main>
+	);
+}
+
+// Secondary links on a card, such as a download or a live demo. Raised above
+// the title link's overlay, which makes the rest of the card clickable.
+function ExtraLinks({ links }: Readonly<{ links: { label: string; url: string }[] }>) {
+	return (
+		<ul className="relative z-20 mt-2 flex flex-wrap gap-x-5 gap-y-1" aria-label="More links">
+			{links.map((link) => (
+				<li key={link.label}>
+					<Link
+						className="group/link inline-flex items-baseline text-sm font-medium text-lp-ink-2 hover:text-lp-strong focus-visible:text-lp-strong"
+						href={link.url}
+						target="_blank"
+						rel="noreferrer noopener"
+					>
+						{link.label}
+						<Icon
+							path={mdiOpenInNew}
+							className="ml-1 inline-block h-3.5 w-3.5 shrink-0 translate-y-0.5 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 motion-reduce:transition-none"
+						/>
+						<span className="sr-only"> (opens in a new tab)</span>
+					</Link>
+				</li>
+			))}
+		</ul>
 	);
 }

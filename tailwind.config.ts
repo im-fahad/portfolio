@@ -1,8 +1,8 @@
 import type {Config} from "tailwindcss";
 
 const config: Config = {
-    // The /editorial and /pro pages switch themes by putting "dark" on <html>
-    // (system setting by default, or the visitor's choice). No other page uses dark:.
+    // The home page, /editorial and /pro switch themes by putting "dark" on
+    // <html> (system setting by default, or the visitor's choice).
     darkMode: "class",
     content: [
         "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -94,6 +94,18 @@ const config: Config = {
                     DEFAULT: '#0c0c0c',
                     surface: '#171717',
                     raised: '#262626'
+                },
+                // Home page theme ("/"): RGB triplets set as CSS variables in
+                // tailwind.css, light on :root, dark on html.dark (or .lp-dark).
+                lp: {
+                    bg: 'rgb(var(--lp-bg) / <alpha-value>)',
+                    strong: 'rgb(var(--lp-strong) / <alpha-value>)',
+                    'ink-1': 'rgb(var(--lp-ink-1) / <alpha-value>)',
+                    'ink-2': 'rgb(var(--lp-ink-2) / <alpha-value>)',
+                    'ink-3': 'rgb(var(--lp-ink-3) / <alpha-value>)',
+                    muted: 'rgb(var(--lp-muted) / <alpha-value>)',
+                    faint: 'rgb(var(--lp-faint) / <alpha-value>)',
+                    rule: 'rgb(var(--lp-rule) / <alpha-value>)'
                 },
                 // Editorial theme (/editorial): RGB triplets set as CSS variables in
                 // tailwind.css, with light values on :root and dark ones on html.dark.

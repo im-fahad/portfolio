@@ -259,7 +259,7 @@ export default function Play() {
                         <div className="rounded-full border border-ed-line bg-ed-surface/90 shadow-sm backdrop-blur">
                             <ThemeToggle />
                         </div>
-                        <a href="/pro" title="Classic portfolio" className={`${iconButton} sm:w-auto sm:gap-1.5 sm:px-4`}>
+                        <a href="/" title="Classic portfolio" className={`${iconButton} sm:w-auto sm:gap-1.5 sm:px-4`}>
                             <Icon path={mdiViewDashboardOutline} />
                             <span className="sr-only text-[13px] font-medium sm:not-sr-only">Classic view</span>
                         </a>
@@ -377,7 +377,7 @@ export default function Play() {
                             >
                                 {phase === "ready" ? "Start sailing" : "Filling the sea…"}
                             </button>
-                            <a href="/pro" className="text-sm font-medium text-ed-muted underline decoration-ed-line underline-offset-4 transition-colors hover:text-ed-ink">
+                            <a href="/" className="text-sm font-medium text-ed-muted underline decoration-ed-line underline-offset-4 transition-colors hover:text-ed-ink">
                                 Prefer a classic page?
                             </a>
                         </div>
@@ -390,7 +390,7 @@ export default function Play() {
                     <div className={`${panel} max-w-[420px] p-6 text-center`}>
                         <p className="font-display text-[20px] font-semibold text-ed-ink">This sea needs WebGL.</p>
                         <p className="mt-2 text-[14px] text-ed-ink-2">Your browser doesn&apos;t offer it, but the whole portfolio is here as a classic page.</p>
-                        <a href="/pro" className="mt-5 inline-flex rounded-full bg-ed-ink px-5 py-2.5 text-sm font-medium text-ed-paper">Open the portfolio</a>
+                        <a href="/" className="mt-5 inline-flex rounded-full bg-ed-ink px-5 py-2.5 text-sm font-medium text-ed-paper">Open the portfolio</a>
                     </div>
                 </div>
             )}

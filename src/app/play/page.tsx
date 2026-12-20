@@ -4,7 +4,7 @@ import Play from "@/components/play/Play";
 import { themeScript } from "@/components/editorial/theme";
 
 // A playful take on the portfolio: sail a boat between islands. Kept out of
-// search results, like the other experiments; /pro is the page to share.
+// search results, like the other experiments; the home page is the one to share.
 export const metadata: Metadata = {
     title: "Abdullah Al Fahad · Sail through my work",
     description: "Senior Software Engineer building AI products on web and mobile. Explore the portfolio by boat.",
