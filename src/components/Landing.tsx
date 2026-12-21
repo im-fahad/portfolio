@@ -115,7 +115,7 @@ export default function Landing({ background, spotlight = true, forceDark = fals
     // wide enough; below that just above the accessibility button. The panel
     // runs 16px past the edge (-mr-4) so its springy entrance never shows a gap.
     const dockWrap = "fixed bottom-20 right-0 z-40 min-[1400px]:bottom-auto min-[1400px]:top-1/2 min-[1400px]:-translate-y-1/2";
-    const dockPanel = "lp-dock-in group/dock relative -mr-4 flex flex-col items-stretch gap-0.5 rounded-l-xl border-y border-l border-lp-ink-1/15 bg-lp-bg/40 py-1 pl-2 pr-[18px] shadow-[-8px_0_24px_-12px_rgb(0_0_0/0.35)] backdrop-blur-md";
+    const dockPanel = "lp-dock-in group/dock relative -mr-4 flex flex-col items-stretch gap-0.5 rounded-l-xl border-y border-l border-[color:var(--lp-dock-border)] bg-[var(--lp-dock-bg)] py-1 pl-2 pr-[18px] shadow-[var(--lp-dock-shadow)] backdrop-blur-md";
     const dockGrip = "absolute left-[3px] top-1/2 h-4 w-[2px] -translate-y-1/2 rounded-full bg-lp-ink-1/20 transition-opacity duration-300 group-hover/dock:opacity-0";
     const dockDivider = "mx-1.5 h-px bg-lp-ink-1/10";
     // Icon on the right, label growing out to its left.
@@ -253,6 +253,21 @@ export default function Landing({ background, spotlight = true, forceDark = fals
 							<li className="mr-5 text-xs shrink-0">
 								<Link
 									className="block text-lp-ink-3 hover:text-lp-strong transition-all"
+									href="https://gitlab.com/im-fahad"
+									target="_blank"
+									rel="noreferrer noopener"
+									aria-label="GitLab (opens in a new tab)"
+									title="GitLab"
+								>
+									<Icon
+										path={mdiGitlab}
+										size={1}
+									/>
+								</Link>
+							</li>
+							<li className="mr-5 text-xs shrink-0">
+								<Link
+									className="block text-lp-ink-3 hover:text-lp-strong transition-all"
 									href="https://www.linkedin.com/in/im-fahad/"
 									target="_blank"
 									rel="noreferrer noopener"
@@ -276,21 +291,6 @@ export default function Landing({ background, spotlight = true, forceDark = fals
 								>
 									<Icon
 										path={mdiNpm}
-										size={1}
-									/>
-								</Link>
-							</li>
-							<li className="mr-5 text-xs shrink-0">
-								<Link
-									className="block text-lp-ink-3 hover:text-lp-strong transition-all"
-									href="https://gitlab.com/im-fahad"
-									target="_blank"
-									rel="noreferrer noopener"
-									aria-label="GitLab (opens in a new tab)"
-									title="GitLab"
-								>
-									<Icon
-										path={mdiGitlab}
 										size={1}
 									/>
 								</Link>

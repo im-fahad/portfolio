@@ -40,6 +40,10 @@
     --lp-faint: 140 140 140;
     --lp-rule: 212 212 212;
     --lp-glow: rgb(0 0 0 / 0.035);
+    /* Floating dock: a white card that stands off the off-white page. */
+    --lp-dock-bg: rgb(255 255 255 / 0.88);
+    --lp-dock-border: rgb(0 0 0 / 0.09);
+    --lp-dock-shadow: -6px 4px 20px -4px rgb(0 0 0 / 0.1), 0 1px 2px rgb(0 0 0 / 0.06);
 }
 
 html.dark,
@@ -53,6 +57,10 @@ html.dark,
     --lp-faint: 115 115 115;
     --lp-rule: 64 64 64;
     --lp-glow: rgb(255 255 255 / 0.06);
+    /* Floating dock: smoked glass. */
+    --lp-dock-bg: rgb(12 12 12 / 0.4);
+    --lp-dock-border: rgb(245 245 245 / 0.15);
+    --lp-dock-shadow: -8px 0 24px -12px rgb(0 0 0 / 0.35);
 }
 
 .lp-dark {
