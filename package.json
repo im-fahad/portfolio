@@ -6,7 +6,8 @@
 		"dev": "next dev",
 		"build": "next build",
 		"start": "next start",
-		"lint": "next lint"
+		"lint": "next lint",
+		"share-card": "node scripts/share-card/render.mjs"
 	},
 	"dependencies": {
 		"@glitchlab/accessify": "^0.2.5",
