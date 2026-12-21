@@ -1,8 +1,8 @@
-// Link pieces shared by /editorial and /pro.
+// Link pieces for the /play cards.
 import { mdiArrowTopRight } from "@mdi/js";
 
 import Icon from "./Icon";
-import type { Link, Point } from "./content";
+import type { Link } from "./content";
 
 // Opens off-site links in a new tab without handing it this page.
 export const external = { target: "_blank", rel: "noreferrer noopener" } as const;
@@ -17,18 +17,5 @@ export function ArrowLink({ link }: Readonly<{ link: Link }>) {
                 className="h-3.5 w-3.5 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 motion-reduce:transition-none"
             />
         </a>
-    );
-}
-
-// An experience bullet: plain text, or text led by a project name (linked when it has a URL).
-export function PointText({ point }: Readonly<{ point: Point }>) {
-    if (typeof point === "string") return <>{point}</>;
-    const label = point.url
-        ? <a href={point.url} {...external} className="underline decoration-ed-line underline-offset-4 transition-colors hover:decoration-ed-ink">{point.label}</a>
-        : point.label;
-    return (
-        <>
-            <span className="font-medium text-ed-ink">{label}</span>: {point.text}
-        </>
     );
 }

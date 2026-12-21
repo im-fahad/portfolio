@@ -25,7 +25,7 @@ const editorialStyle =
 
 // Light/dark switch. The page starts in its default theme (set before paint by
 // themeScriptFor, with the same defaultTheme); a click overrides it and is
-// remembered on this device. Styled for the editorial page unless another page
+// remembered on this device. Styled for /play unless another page
 // passes its own className. nativeTitle={false} drops the browser tooltip, for
 // a page that shows its own label, which it can pass as children.
 export default function ThemeToggle({

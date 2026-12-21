@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({children,}: Readonly<{ children: React.ReactNode; }>) {
     return (
-        // The home page, /editorial and /pro set their theme class on <html> before React loads.
+        // The home page and /play set their theme class on <html> before React loads.
         <html lang="en" suppressHydrationWarning>
         <body>
             {/* Accessify scopes its effects to #accessify-host. Without this

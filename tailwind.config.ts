@@ -1,7 +1,7 @@
 import type {Config} from "tailwindcss";
 
 const config: Config = {
-    // The home page, /editorial and /pro switch themes by putting "dark" on
+    // The home page and /play switch themes by putting "dark" on
     // <html> (system setting by default, or the visitor's choice).
     darkMode: "class",
     content: [
@@ -21,7 +21,7 @@ const config: Config = {
                 Roboto: ["Roboto", "sans-serif"],
                 Raleway: ["Raleway", "sans-serif"],
                 mdi: ["Material Design Icons"],
-                // The /editorial page's type, both loaded there with next/font:
+                // The /play page's type, both loaded there with next/font:
                 // Inter for text, Inter Tight (Inter drawn for large sizes) for
                 // headings and figures.
                 ed: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
@@ -107,7 +107,7 @@ const config: Config = {
                     faint: 'rgb(var(--lp-faint) / <alpha-value>)',
                     rule: 'rgb(var(--lp-rule) / <alpha-value>)'
                 },
-                // Editorial theme (/editorial): RGB triplets set as CSS variables in
+                // Editorial theme (/play): RGB triplets set as CSS variables in
                 // tailwind.css, with light values on :root and dark ones on html.dark.
                 ed: {
                     paper: 'rgb(var(--ed-paper) / <alpha-value>)',

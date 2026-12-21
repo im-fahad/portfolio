@@ -9,7 +9,7 @@ import CopyEmail from "@/components/editorial/CopyEmail";
 import ThemeToggle from "@/components/editorial/ThemeToggle";
 import { themeScriptFor } from "@/components/editorial/theme";
 
-// Dark unless the visitor has picked light (on this page, /editorial or /pro).
+// Dark unless the visitor has picked light (on this page or /play).
 const themeScript = themeScriptFor("dark");
 
 const mdiMedium =
@@ -359,7 +359,7 @@ export default function Landing({ background, spotlight = true, forceDark = fals
 								junior engineers, and I own features end to end, with hands-on
 								backend experience in Node.js, Laravel, and Django.
 							</p>
-							{/* The same figures as the editorial page, from resume v6. */}
+							{/* The same figures as /play (editorial/content.ts), from resume v6. */}
 							<dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-lp-ink-1/10 pt-8 sm:grid-cols-4">
 								{stats.map((stat) => (
 									<div key={stat.label} className="flex flex-col-reverse justify-end">

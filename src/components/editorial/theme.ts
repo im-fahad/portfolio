@@ -1,4 +1,4 @@
-// Theme for the editorial, pro and home pages: "dark" on <html> or not. The
+// Theme for the home page and /play: "dark" on <html> or not. The
 // visitor's choice is saved under THEME_KEY and shared by those pages. With no
 // saved choice, each page picks its default: the system setting, or dark.
 export const THEME_KEY = "theme";

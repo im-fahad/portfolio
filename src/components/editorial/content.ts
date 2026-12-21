@@ -1,4 +1,4 @@
-// Content for the editorial home page. Every figure matches resume v6
+// Content for /play, plus the name and stats on the home page. Every figure matches resume v6
 // (src/app/resume-v6/page.tsx), which notes where each one was checked:
 //   - npm downloads are all-time totals rounded down (2,800 + 1,900 + 4,300 = 9,000)
 //   - 1,200+ IDEEZA commits co-authored with Claude Code since May 2026
