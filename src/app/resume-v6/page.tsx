@@ -15,6 +15,8 @@
 //   - 997 test cases in the 63 mobile test files written for the app
 //   - OwnDesk: 333 unit tests and 5 simulator UI tests at 0.5.0; OwnSpace 0.1.0
 //     cleans and organizes (duplicates, photos by date, source and face)
+//   - Revo Interactive, UMR Labs and iQuantile match the home page's project
+//     cards (src/components/Landing.tsx), CrissCrossConneX's member figures included
 // Resume v4 and v5 are left unchanged.
 
 import type { Metadata } from "next";
@@ -105,7 +107,7 @@ const skills: { group: string; items: string[] }[] = [
     },
     {
         group: "APIs, real-time & security",
-        items: ["Node.js", "GraphQL", "REST APIs", "WebSocket", "WebRTC", "RBAC", "end-to-end encryption"],
+        items: ["Node.js", "Go", "GraphQL", "REST APIs", "WebSocket", "WebRTC", "RBAC", "end-to-end encryption"],
     },
     {
         group: "Web3",
@@ -145,16 +147,23 @@ const experience: Role[] = [
         companyUrl: "https://revo-interactive.com/",
         start: "2024",
         end: "2025",
+        context: "Client work for STEAH Inc. (Japan): web apps for Japanese companies on Go GraphQL APIs.",
         bullets: [
-            "Client work for STEAH Inc. (Japan), a social-tech studio in healthcare, welfare, and the environment.",
             {
                 label: "ENEOS Dry Ice System",
-                text: "Delivered a secure B2B portal for industrial dry-ice operations covering ordering, inventory, real-time status, and reporting.",
+                text: "Built B2B ordering for dry ice and CO2 (orders, container pickups, invoices, delivery slips), with role-based portals for staff, buyers, customers, suppliers, and shippers, wired to logistics and ERP.",
             },
-            "Implemented RBAC, session management, and secure API integration across the authentication flows.",
-            "Automated the end-to-end fulfillment workflow by integrating logistics, ERP, and monitoring APIs.",
+            {
+                label: "CrissCrossConneX",
+                url: "https://crisscrossconnex.co.jp/",
+                text: "Built real-time messaging over GraphQL subscriptions, events, and membership approvals for a members-only trade and logistics network (1,300+ members in 120+ countries), on React and a Go API.",
+            },
+            {
+                label: "iBOARD",
+                text: "Built sales analytics dashboards, permission-based views, and quote-to-order flows for Irie Co., Ltd.",
+            },
         ],
-        tech: ["Next.js", "TypeScript", "GraphQL", "Golang", "Tailwind CSS"],
+        tech: ["Next.js", "React", "TypeScript", "GraphQL", "Apollo", "Golang", "Chakra UI", "Tailwind CSS"],
     },
     {
         title: "Senior Software Engineer",
@@ -166,15 +175,15 @@ const experience: Role[] = [
             {
                 label: "Webaccess",
                 url: "https://webaccess.ai/",
-                text: "Developed a WCAG/ADA-compliant accessibility plugin in vanilla JavaScript that drops into any host site, plus a reusable Next.js component library on Laravel REST APIs with NextAuth.",
+                text: "Led the WCAG/ADA accessibility service through two versions: a vanilla JavaScript plugin that drops into any site, then the Next.js web app and component library on Laravel REST APIs.",
             },
             {
                 label: "Pintoe",
-                text: "Built WebRTC audio/video calls and live streaming from scratch, with WebSocket chat and PayPal.",
+                text: "Led web and mobile through two versions; built WebRTC calls and live streaming from scratch.",
             },
             {
                 label: "Sentinel EP",
-                text: "Architected the Vue.js and Tailwind CSS frontend from scratch on a Laravel Blade backend.",
+                text: "As lead engineer, guided the team and architected the Vue.js frontend on a Laravel Blade backend.",
             },
         ],
         tech: ["Next.js", "TypeScript", "Vue.js", "Vuex", "Redux", "WebRTC", "WebSocket", "Tailwind CSS", "Laravel"],
@@ -192,9 +201,9 @@ const experience: Role[] = [
                 text: "Led the end-to-end Vue.js rewrite of a SaaS platform for 100+ non-profit clients, through launch.",
             },
             "Mentored 5+ junior engineers through code reviews, pair programming, and architecture decisions.",
-            "Integrated Django REST APIs for the fundraising, financial reporting, and donor engagement modules.",
+            "Built the client admin across the stack in Nuxt.js and Django, with fundraising, reporting, and donor modules.",
         ],
-        tech: ["Vue.js", "Vuex", "Tailwind CSS", "Django REST"],
+        tech: ["Vue.js", "Nuxt.js", "Vuex", "Tailwind CSS", "Django REST"],
     },
     {
         title: "Software Developer",
