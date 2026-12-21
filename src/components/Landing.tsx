@@ -1,7 +1,7 @@
 "use client"
 import Image from "next/image";
 import Icon from "@mdi/react";
-import { mdiEmailOutline, mdiGithub, mdiGitlab, mdiLinkedin, mdiLockOutline, mdiNpm, mdiOpenInNew, mdiSailBoat } from "@mdi/js";
+import { mdiChevronDown, mdiEmailOutline, mdiGithub, mdiGitlab, mdiLinkedin, mdiLockOutline, mdiNpm, mdiOpenInNew, mdiSailBoat } from "@mdi/js";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { person, stats } from "@/components/editorial/content";
@@ -17,6 +17,159 @@ const mdiMedium =
 
 // The résumé PDF, exported from /resume-v6; opens in the browser's viewer.
 const resumeHref = person.resume;
+
+// Project cards, strongest first. Freelance work goes last: the page shows
+// it folded under a toggle, so the main list stays short.
+interface Project {
+    // Omitted for privately hosted client work: the title then shows a lock.
+    href?: string;
+    label: string;
+    title: string;
+    desc: string;
+    skills: string[];
+    img: string;
+    links?: { label: string; url: string }[];
+}
+
+const projects: Project[] = [
+    {
+        href: "https://ideeza.com/",
+        label: "IDEEZA",
+        title: "IDEEZA Platform",
+        desc: "Turns a product idea into a hardware design (circuits, 3D models, and code), shown in an interactive 3D viewer, with the IP secured on-chain. The web app is Next.js, the mobile app React Native.",
+        skills: [
+            "Next.js",
+            "React Native",
+            "TypeScript",
+            "WebSocket",
+            "Three.js",
+            "Web3",
+        ],
+        img: "/images/ideeza.png",
+    },
+    // Figures as in editorial/content.ts: OwnDesk 0.5.0 has 333 unit
+    // tests plus 5 UI tests, all its commits co-authored with Claude
+    // Code.
+    {
+        href: "https://github.com/im-fahad/OwnDesk",
+        label: "Open source",
+        title: "OwnDesk",
+        desc: "Private remote desktop for your own Macs, from another Mac, an Android phone, or an iPhone, with no account, cloud, or open ports. Sessions are end-to-end encrypted over WebRTC: pick any of a Mac's displays, drag windows from a phone, open an SSH terminal, or sync the clipboard. Built agent-first with Claude Code, with 330+ automated tests.",
+        skills: ["Swift", "Kotlin", "TypeScript", "WebRTC", "SSH"],
+        img: "/images/owndesk.png",
+        links: [
+            { label: "Download", url: "https://github.com/im-fahad/OwnDesk/releases/latest" },
+        ],
+    },
+    {
+        href: "https://github.com/im-fahad/OwnSpace",
+        label: "Open source",
+        title: "OwnSpace",
+        desc: "Free, offline Mac cleaner and file organizer. Smart Scan finds caches, logs, and Xcode and package-manager leftovers, and counts only the space you really get back; everything goes to the Trash first, and History can put it back. It also finds duplicates and files photos by date, source, or the people in them, using Apple's Vision on the Mac.",
+        skills: ["Swift", "SwiftUI", "AppKit", "Vision"],
+        img: "/images/ownspace.png",
+        links: [
+            { label: "Download", url: "https://github.com/im-fahad/OwnSpace/releases/latest" },
+        ],
+    },
+    {
+        href: "https://crisscrossconnex.co.jp/",
+        label: "Revo Interactive · STEAH Inc.",
+        title: "CrissCrossConneX",
+        desc: "Members-only network for the global trade and logistics industry, with 1,300+ verified members in 120+ countries and a UI in 10 languages. Built features across the React customer and admin apps and the Go GraphQL API: real-time messaging over GraphQL subscriptions, events, news, member invitations, and membership approvals.",
+        skills: ["React", "TypeScript", "GraphQL", "WebSocket", "Go", "Chakra UI"],
+        img: "/images/crisscrossconnex.png",
+    },
+    // The ENEOS Dry Ice System is a private client portal; only its
+    // sign-in page is public, so it also has no href.
+    {
+        label: "Revo Interactive · STEAH Inc.",
+        title: "ENEOS Dry Ice System",
+        desc: "B2B ordering system for ENEOS's dry ice and liquid CO2 business in Japan, covering orders, container pickups, invoices, and delivery slips, with a separate portal for ENEOS staff, buyers, customers, suppliers, and shipping companies. Delivered it in Next.js on a Go GraphQL API, with role-based access and order fulfillment wired to logistics and ERP systems.",
+        skills: ["Next.js", "TypeScript", "GraphQL", "Apollo", "Go", "Tailwind CSS"],
+        img: "/images/eneos.png",
+    },
+    // iBOARD (repo: irie-sales-management) sits behind a login, so no href.
+    // Its thumbnail is the analytics screen run locally against invented demo data.
+    {
+        label: "Revo Interactive · STEAH Inc.",
+        title: "iBOARD",
+        desc: "Sales management system for Irie Co., Ltd. in Japan, from quotes, orders, and purchase orders through invoicing, payments, inventory, and an accounting export, with approvals and per-employee permissions. Built sales analytics dashboards, permission-based screens, and order flows from quotations in Next.js on a Go GraphQL API.",
+        skills: ["Next.js", "TypeScript", "GraphQL", "Apollo", "Go", "Chakra UI"],
+        img: "/images/iboard.png",
+    },
+    // Webaccess, Pintoe and Sentinel EP are client projects hosted privately,
+    // so they have no href and their titles render without a link.
+    {
+        label: "UMR Labs",
+        title: "Webaccess",
+        desc: "Web accessibility service that helps sites meet WCAG and ADA rules in the EU and US. Led it from start to finish through two versions: a vanilla JavaScript plugin that drops into any site, and the Next.js web app and component library on Laravel REST APIs.",
+        skills: ["JavaScript", "Next.js", "TypeScript", "Tailwind CSS", "Laravel"],
+        img: "/images/webaccess.png",
+    },
+    {
+        label: "UMR Labs",
+        title: "Pintoe",
+        desc: "Social media platform for web and mobile, with free and premium plans. Led development on both through two versions, and built WebRTC audio and video calls and live streaming from scratch, plus WebSocket chat and PayPal upgrades to premium.",
+        skills: ["Next.js", "TypeScript", "Redux", "WebRTC", "WebSocket", "Tailwind CSS"],
+        img: "/images/pintoe.png",
+    },
+    {
+        label: "UMR Labs",
+        title: "Sentinel EP",
+        desc: "On-demand executive protection and security service with web and mobile apps. As lead engineer, guided the team and architected the Vue.js and Tailwind CSS frontend from scratch on a Laravel Blade backend.",
+        skills: ["Vue.js", "Vuex", "Tailwind CSS", "Laravel"],
+        img: "/images/sentinel.png",
+    },
+    {
+        href: "https://quantibly.com/",
+        label: "iQuantile",
+        title: "Quantibly",
+        desc: "Impact-data platform for nonprofits and NGOs: governance, people, finance, programs, fundraising, and partnerships in one place, with real-time reports for boards and funders. Led the Vue.js rewrite of the web app and built the client admin across the stack, in Nuxt.js and Django.",
+        skills: ["Vue.js", "Nuxt.js", "Vuex", "Tailwind CSS", "Django"],
+        img: "/images/quantibly.png",
+    },
+    {
+        href: "https://crowdfundly.com/",
+        label: "Joules Labs",
+        title: "Crowdfundly",
+        desc: "Crowdfunding SaaS that lets any organization launch its own branded fundraising platform, with campaigns, team roles, escrow and payouts, and Stripe and PayPal. Worked across the stack: the Nuxt.js app and component library, the SaaS admin in Nuxt.js and Laravel, and the WordPress plugin that turns any site into a fundraising page.",
+        skills: ["Nuxt.js", "Vuex", "Tailwind CSS", "Laravel", "WordPress"],
+        img: "/images/crowdfundly.png",
+    },
+    {
+        href: "https://tradersconnect.com/",
+        label: "Freelance",
+        title: "Traders Connect",
+        desc: "Copy-trading platform: redesigned the trading dashboard, performance analytics, and broker comparison, wired to real-time account data and trade execution over REST APIs.",
+        skills: ["Next.js", "TypeScript", "Tailwind CSS"],
+        img: "/images/treders_connect.png",
+    },
+    {
+        href: "https://www.aiornot.com/",
+        label: "Freelance",
+        title: "AI or NOT",
+        desc: "AI-generated content detection SaaS: launched the PayPal premium subscription flow and added CSV report export.",
+        skills: [
+            "Next.js",
+            "TypeScript",
+            "AWS Amplify",
+            "Tailwind CSS",
+        ],
+        img: "/images/ai_or_not.png",
+    },
+    {
+        href: "https://floatpic.com/",
+        label: "Freelance",
+        title: "Floatpic",
+        desc: "Built the end-to-end PayPal checkout, from cart to order confirmation, for an online store that sells art printed on glass.",
+        skills: ["Next.js", "TypeScript", "AWS Amplify"],
+        img: "/images/floatpic.png",
+    },
+];
+
+const mainProjects = projects.filter((project) => project.label !== "Freelance");
+const freelanceProjects = projects.filter((project) => project.label === "Freelance");
 
 // The homepage, shared by "/" and the "/three" prototype.
 interface LandingProps {
@@ -112,9 +265,10 @@ export default function Landing({ background, spotlight = true, forceDark = fals
     // Floating options: a glass drawer docked to the right edge of the screen,
     // sliding in from outside on load. Hovering pulls it out to show labels.
     // Centered on the edge from 1400px, where the gutter beside the text is
-    // wide enough; below that just above the accessibility button. The panel
-    // runs 16px past the edge (-mr-4) so its springy entrance never shows a gap.
-    const dockWrap = "fixed bottom-20 right-0 z-40 min-[1400px]:bottom-auto min-[1400px]:top-1/2 min-[1400px]:-translate-y-1/2";
+    // wide enough; below that just above the accessibility button, which is
+    // smaller on phones (tailwind.css). The panel runs 16px past the edge
+    // (-mr-4) so its springy entrance never shows a gap.
+    const dockWrap = "fixed bottom-16 right-0 z-40 sm:bottom-20 min-[1400px]:bottom-auto min-[1400px]:top-1/2 min-[1400px]:-translate-y-1/2";
     const dockPanel = "lp-dock-in group/dock relative -mr-4 flex flex-col items-stretch gap-0.5 rounded-l-xl border-y border-l border-[color:var(--lp-dock-border)] bg-[var(--lp-dock-bg)] py-1 pl-2 pr-[18px] shadow-[var(--lp-dock-shadow)] backdrop-blur-md";
     const dockGrip = "absolute left-[3px] top-1/2 h-4 w-[2px] -translate-y-1/2 rounded-full bg-lp-ink-1/20 transition-opacity duration-300 group-hover/dock:opacity-0";
     const dockDivider = "mx-1.5 h-px bg-lp-ink-1/10";
@@ -132,6 +286,81 @@ export default function Landing({ background, spotlight = true, forceDark = fals
         "Claude Code", "Cursor", "WebSocket", "Node.js", "Tailwind CSS",
     ];
     const secondarySkills = ["Vue.js", "Nuxt.js", "WebRTC", "Swift", "Kotlin"];
+
+    // One project card, for both the main list and the freelance list.
+    const renderProject = (project: Project) => (
+		<li
+			key={project.title}
+			className="mb-12"
+		>
+			<div className="group relative grid gap-4 pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
+				<div className={projectExt} />
+				<div className="z-10 sm:order-2 sm:col-span-6">
+					<p className="mb-1 text-xs font-semibold uppercase tracking-wide text-lp-muted">
+						{project.label}
+					</p>
+					<h3>
+						{project.href ? (
+							<Link
+								className={`${linkTitle} group/link`}
+								href={project.href}
+								target="_blank"
+								rel="noreferrer noopener"
+								aria-label={`${project.title} (opens in a new tab)`}
+							>
+								<span className="absolute -inset-x-4 -inset-y-2.5 hidden rounded md:-inset-x-6 md:-inset-y-4 lg:block" />
+								<span>
+									{project.title}
+									<span className="inline-block">
+										<Icon
+											path={mdiOpenInNew}
+											className={linkIcon}
+										/>
+									</span>
+								</span>
+							</Link>
+						) : (
+							<span className="inline-flex items-baseline font-medium leading-tight text-lp-ink-1 text-base">
+								{project.title}
+								<span className="inline-block" title="Client project, privately hosted">
+									<Icon
+										path={mdiLockOutline}
+										className="ml-1.5 inline-block h-3.5 w-3.5 shrink-0 translate-y-px text-lp-muted"
+									/>
+								</span>
+								<span className="sr-only"> (client project, privately hosted)</span>
+							</span>
+						)}
+					</h3>
+					<p className={itemDesc}>{project.desc}</p>
+					{project.links && <ExtraLinks links={project.links} />}
+
+					<ul
+						className={skillsWrap}
+						aria-label="Technologies used"
+					>
+						{project.skills.map((s) => (
+							<li
+								key={s}
+								className={skillItem}
+							>
+								<div className={skillPill}>{s}</div>
+							</li>
+						))}
+					</ul>
+				</div>
+				<Image
+					alt={`${project.title} project preview`}
+					loading="lazy"
+					width="200"
+					height="48"
+					decoding="async"
+					className="rounded border border-lp-ink-1/10 transition group-hover:border-lp-ink-1/25 sm:order-1 sm:col-span-2 sm:translate-y-1 !h-auto aspect-[16/12] object-cover object-left-top"
+					src={project.img}
+				/>
+			</div>
+		</li>
+    );
 
     return (
 		<main className={`lp ${forceDark ? "lp-dark" : ""} relative w-full h-full min-h-screen overflow-x-clip bg-lp-bg text-lp-ink-3`}>
@@ -406,12 +635,15 @@ export default function Landing({ background, spotlight = true, forceDark = fals
 										company: "Revo Interactive",
 										role: "Senior Software Engineer",
 										duration: "2024 – 2025",
-										desc: "Client work for STEAH Inc. (Japan), a social-tech studio in healthcare, welfare, and the environment. Delivered the ENEOS Dry Ice System, a secure B2B portal for industrial dry-ice operations covering ordering, inventory, real-time status, and reporting. Implemented RBAC, session management, and secure API integration across the authentication flows, and automated the end-to-end fulfillment workflow by integrating logistics, ERP, and monitoring APIs.",
+										desc: "Client work for STEAH Inc. (Japan): web apps for Japanese companies on Go GraphQL APIs. ENEOS Dry Ice System: built B2B ordering for dry ice and liquid CO2 (orders, container pickups, invoices, delivery slips), with role-based portals for staff, buyers, customers, suppliers, and shippers, wired to logistics and ERP. CrissCrossConneX: built real-time messaging over GraphQL subscriptions, events, and membership approvals for a members-only trade and logistics network with 1,300+ members in 120+ countries. iBOARD: built sales analytics dashboards, permission-based views, and quote-to-order flows for Irie Co., Ltd.",
 										skills: [
 											"Next.js",
+											"React",
 											"TypeScript",
-											"Golang",
 											"GraphQL",
+											"Apollo",
+											"Go",
+											"Chakra UI",
 											"Tailwind CSS",
 										],
 									},
@@ -420,7 +652,7 @@ export default function Landing({ background, spotlight = true, forceDark = fals
 										company: "UMR Labs",
 										role: "Senior Software Engineer",
 										duration: "2023 – 2024",
-										desc: "Webaccess: developed a WCAG/ADA-compliant accessibility plugin in vanilla JavaScript that drops into any host site, plus a reusable Next.js component library on Laravel REST APIs with NextAuth. Pintoe: built WebRTC audio/video calls and live streaming from scratch, with WebSocket chat and PayPal. Sentinel EP: architected the Vue.js and Tailwind CSS frontend from scratch on a Laravel Blade backend.",
+										desc: "Webaccess: led the WCAG/ADA accessibility service through two versions, first a vanilla JavaScript plugin that drops into any site, then the Next.js web app and component library on Laravel REST APIs. Pintoe: led web and mobile through two versions, and built WebRTC calls and live streaming from scratch, plus WebSocket chat. Sentinel EP: as lead engineer, guided the team and architected the Vue.js and Tailwind CSS frontend on a Laravel Blade backend.",
 										skills: [
 											"Next.js",
 											"TypeScript",
@@ -438,8 +670,8 @@ export default function Landing({ background, spotlight = true, forceDark = fals
 										company: "iQuantile",
 										role: "Software Engineer",
 										duration: "2022 – 2023",
-										desc: "Led the end-to-end Vue.js rewrite of Quantibly, a SaaS platform for 100+ non-profit clients, from planning through launch. Mentored 5+ junior engineers through code reviews, pair programming, and architecture decisions, and integrated Django REST APIs for the fundraising, financial reporting, and donor engagement modules.",
-										skills: ["Vue.js", "Vuex", "Tailwind CSS", "Django"],
+										desc: "Led the end-to-end Vue.js rewrite of Quantibly, a SaaS platform for 100+ non-profit clients, through launch. Mentored 5+ junior engineers through code reviews, pair programming, and architecture decisions, and built the client admin across the stack in Nuxt.js and Django, with fundraising, reporting, and donor modules.",
+										skills: ["Vue.js", "Nuxt.js", "Vuex", "Tailwind CSS", "Django"],
 									},
 									{
 										href: "https://www.jouleslabs.com/",
@@ -543,215 +775,18 @@ export default function Landing({ background, spotlight = true, forceDark = fals
 						</div>
 						<div>
 							<ul className="group/list">
-								{[
-									{
-										href: "https://ideeza.com/",
-										label: "IDEEZA",
-										title: "IDEEZA Platform",
-										desc: "Turns a product idea into a hardware design (circuits, 3D models, and code), shown in an interactive 3D viewer, with the IP secured on-chain. The web app is Next.js, the mobile app React Native.",
-										skills: [
-											"Next.js",
-											"React Native",
-											"TypeScript",
-											"WebSocket",
-											"Three.js",
-											"Web3",
-										],
-										img: "/images/ideeza.png",
-									},
-									// Figures as in editorial/content.ts: OwnDesk 0.5.0 has 333 unit
-									// tests plus 5 UI tests, all its commits co-authored with Claude
-									// Code.
-									{
-										href: "https://github.com/im-fahad/OwnDesk",
-										label: "Open source",
-										title: "OwnDesk",
-										desc: "Private remote desktop for your own Macs, from another Mac, an Android phone, or an iPhone, with no account, cloud, or open ports. Sessions are end-to-end encrypted over WebRTC: pick any of a Mac's displays, drag windows from a phone, open an SSH terminal, or sync the clipboard. Built agent-first with Claude Code, with 330+ automated tests.",
-										skills: ["Swift", "Kotlin", "TypeScript", "WebRTC", "SSH"],
-										img: "/images/owndesk.png",
-										links: [
-											{ label: "Download", url: "https://github.com/im-fahad/OwnDesk/releases/latest" },
-										],
-									},
-									{
-										href: "https://github.com/im-fahad/OwnSpace",
-										label: "Open source",
-										title: "OwnSpace",
-										desc: "Free, offline Mac cleaner and file organizer. Smart Scan finds caches, logs, and Xcode and package-manager leftovers, and counts only the space you really get back; everything goes to the Trash first, and History can put it back. It also finds duplicates and files photos by date, source, or the people in them, using Apple's Vision on the Mac.",
-										skills: ["Swift", "SwiftUI", "AppKit", "Vision"],
-										img: "/images/ownspace.png",
-										links: [
-											{ label: "Download", url: "https://github.com/im-fahad/OwnSpace/releases/latest" },
-										],
-									},
-									{
-										href: "https://tradersconnect.com/",
-										label: "Freelance",
-										title: "Traders Connect",
-										desc: "Copy-trading platform: redesigned the trading dashboard, performance analytics, and broker comparison, wired to real-time account data and trade execution over REST APIs.",
-										skills: ["Next.js", "TypeScript", "Tailwind CSS"],
-										img: "/images/treders_connect.png",
-									},
-									{
-										href: "https://crisscrossconnex.co.jp/",
-										label: "Revo Interactive · STEAH Inc.",
-										title: "CrissCrossConneX",
-										desc: "Members-only network for the global trade and logistics industry, with 1,300+ verified members in 120+ countries and a UI in 10 languages. Built features across the React customer and admin apps and the Go GraphQL API: real-time messaging over GraphQL subscriptions, events, news, member invitations, and membership approvals.",
-										skills: ["React", "TypeScript", "GraphQL", "WebSocket", "Golang", "Chakra UI"],
-										img: "/images/crisscrossconnex.png",
-									},
-									// The ENEOS Dry Ice System is a private client portal; only its
-									// sign-in page is public, so it also has no href.
-									{
-										label: "Revo Interactive · STEAH Inc.",
-										title: "ENEOS Dry Ice System",
-										desc: "B2B ordering system for ENEOS's dry ice and liquid CO2 business in Japan, covering orders, container pickups, invoices, and delivery slips, with a separate portal for ENEOS staff, buyers, customers, suppliers, and shipping companies. Delivered it in Next.js on a Go GraphQL API, with role-based access and order fulfillment wired to logistics and ERP systems.",
-										skills: ["Next.js", "TypeScript", "GraphQL", "Apollo", "Golang", "Tailwind CSS"],
-										img: "/images/eneos.png",
-									},
-									// iBOARD (repo: irie-sales-management) sits behind a login, so no href.
-									// Its thumbnail is the analytics screen run locally against invented demo data.
-									{
-										label: "Revo Interactive · STEAH Inc.",
-										title: "iBOARD",
-										desc: "Sales management system for Irie Co., Ltd. in Japan, from quotes, orders, and purchase orders through invoicing, payments, inventory, and an accounting export, with approvals and per-employee permissions. Built sales analytics dashboards, permission-based screens, and order flows from quotations in Next.js on a Go GraphQL API.",
-										skills: ["Next.js", "TypeScript", "GraphQL", "Apollo", "Golang", "Chakra UI"],
-										img: "/images/iboard.png",
-									},
-									// Webaccess, Pintoe and Sentinel EP are client projects hosted privately,
-									// so they have no href and their titles render without a link.
-									{
-										label: "UMR Labs",
-										title: "Webaccess",
-										desc: "Web accessibility service that helps sites meet WCAG and ADA rules in the EU and US. Led it from start to finish through two versions: a vanilla JavaScript plugin that drops into any site, and the Next.js web app and component library on Laravel REST APIs.",
-										skills: ["JavaScript", "Next.js", "TypeScript", "Tailwind CSS", "Laravel"],
-										img: "/images/webaccess.png",
-									},
-									{
-										label: "UMR Labs",
-										title: "Pintoe",
-										desc: "Social media platform for web and mobile, with free and premium plans. Led development on both through two versions, and built WebRTC audio and video calls and live streaming from scratch, plus WebSocket chat and PayPal upgrades to premium.",
-										skills: ["Next.js", "TypeScript", "Redux", "WebRTC", "WebSocket", "Tailwind CSS"],
-										img: "/images/pintoe.png",
-									},
-									{
-										label: "UMR Labs",
-										title: "Sentinel EP",
-										desc: "On-demand executive protection and security service with web and mobile apps. As lead engineer, guided the team and architected the Vue.js and Tailwind CSS frontend from scratch on a Laravel Blade backend.",
-										skills: ["Vue.js", "Vuex", "Tailwind CSS", "Laravel"],
-										img: "/images/sentinel.png",
-									},
-									{
-										href: "https://quantibly.com/",
-										label: "iQuantile",
-										title: "Quantibly",
-										desc: "Impact-data platform for nonprofits and NGOs: governance, people, finance, programs, fundraising, and partnerships in one place, with real-time reports for boards and funders. Led the Vue.js rewrite of the web app and built the client admin across the stack, in Nuxt.js and Django.",
-										skills: ["Vue.js", "Nuxt.js", "Vuex", "Tailwind CSS", "Django"],
-										img: "/images/quantibly.png",
-									},
-									{
-										href: "https://crowdfundly.com/",
-										label: "Joules Labs",
-										title: "Crowdfundly",
-										desc: "Crowdfunding SaaS that lets any organization launch its own branded fundraising platform, with campaigns, team roles, escrow and payouts, and Stripe and PayPal. Worked across the stack: the Nuxt.js app and component library, the SaaS admin in Nuxt.js and Laravel, and the WordPress plugin that turns any site into a fundraising page.",
-										skills: ["Nuxt.js", "Vuex", "Tailwind CSS", "Laravel", "WordPress"],
-										img: "/images/crowdfundly.png",
-									},
-									{
-										href: "https://www.aiornot.com/",
-										label: "Freelance",
-										title: "AI or NOT",
-										desc: "AI-generated content detection SaaS: launched the PayPal premium subscription flow and added CSV report export.",
-										skills: [
-											"Next.js",
-											"TypeScript",
-											"AWS Amplify",
-											"Tailwind CSS",
-										],
-										img: "/images/ai_or_not.png",
-									},
-									{
-										href: "https://floatpic.com/",
-										label: "Freelance",
-										title: "Floatpic",
-										desc: "Built the end-to-end PayPal checkout, from cart to order confirmation, for an online store that sells art printed on glass.",
-										skills: ["Next.js", "TypeScript", "AWS Amplify"],
-										img: "/images/floatpic.png",
-									},
-								].map((project) => (
-									<li
-										key={project.title}
-										className="mb-12"
-									>
-										<div className="group relative grid gap-4 pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
-											<div className={projectExt} />
-											<div className="z-10 sm:order-2 sm:col-span-6">
-												<p className="mb-1 text-xs font-semibold uppercase tracking-wide text-lp-muted">
-													{project.label}
-												</p>
-												<h3>
-													{project.href ? (
-														<Link
-															className={`${linkTitle} group/link`}
-															href={project.href}
-															target="_blank"
-															rel="noreferrer noopener"
-															aria-label={`${project.title} (opens in a new tab)`}
-														>
-															<span className="absolute -inset-x-4 -inset-y-2.5 hidden rounded md:-inset-x-6 md:-inset-y-4 lg:block" />
-															<span>
-																{project.title}
-																<span className="inline-block">
-																	<Icon
-																		path={mdiOpenInNew}
-																		className={linkIcon}
-																	/>
-																</span>
-															</span>
-														</Link>
-													) : (
-														<span className="inline-flex items-baseline font-medium leading-tight text-lp-ink-1 text-base">
-															{project.title}
-															<span className="inline-block" title="Client project, privately hosted">
-																<Icon
-																	path={mdiLockOutline}
-																	className="ml-1.5 inline-block h-3.5 w-3.5 shrink-0 translate-y-px text-lp-muted"
-																/>
-															</span>
-															<span className="sr-only"> (client project, privately hosted)</span>
-														</span>
-													)}
-												</h3>
-												<p className={itemDesc}>{project.desc}</p>
-												{project.links && <ExtraLinks links={project.links} />}
-
-												<ul
-													className={skillsWrap}
-													aria-label="Technologies used"
-												>
-													{project.skills.map((s) => (
-														<li
-															key={s}
-															className={skillItem}
-														>
-															<div className={skillPill}>{s}</div>
-														</li>
-													))}
-												</ul>
-											</div>
-											<Image
-												alt={`${project.title} project preview`}
-												loading="lazy"
-												width="200"
-												height="48"
-												decoding="async"
-												className="rounded border border-lp-ink-1/10 transition group-hover:border-lp-ink-1/25 sm:order-1 sm:col-span-2 sm:translate-y-1 !h-auto aspect-[16/12] object-cover object-left-top"
-												src={project.img}
-											/>
-										</div>
-									</li>
-								))}
+								{mainProjects.map(renderProject)}
 							</ul>
+							<details className="group/more">
+								<summary className="inline-flex cursor-pointer list-none items-center gap-1 text-base font-semibold leading-tight text-lp-ink-3 hover:text-lp-strong focus-visible:text-lp-strong [&::-webkit-details-marker]:hidden">
+									<span className="group-open/more:hidden">More freelance projects ({freelanceProjects.length})</span>
+									<span className="hidden group-open/more:inline">Hide freelance projects</span>
+									<Icon path={mdiChevronDown} className="h-4 w-4 shrink-0 transition-transform motion-reduce:transition-none group-open/more:rotate-180" />
+								</summary>
+								<ul className="group/list mt-12">
+									{freelanceProjects.map(renderProject)}
+								</ul>
+							</details>
 						</div>
 					</section>
 
@@ -946,7 +981,7 @@ export default function Landing({ background, spotlight = true, forceDark = fals
 						</p>
 						<p className="mt-4 max-w-lg leading-relaxed text-lp-ink-3">
 							Email is the best way to reach me. I&apos;m in Dhaka (UTC+6) and have worked
-							with teams in Japan, the US and Bangladesh.
+							with teams in Japan, the US, and Bangladesh.
 						</p>
 						<div className="mt-8 flex flex-wrap items-center gap-3">
 							<a

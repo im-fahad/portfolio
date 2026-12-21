@@ -204,3 +204,20 @@ html.ed-theming :where(.ed, .lp) * {
         animation-delay: var(--ed-delay, 0ms);
     }
 }
+
+/* Accessify's button is 48px, 20px in from the corner, which puts it over the
+   text column on phones. There it is smaller and closer to the corner; the
+   home page's options dock sits just above it (bottom-16 in Landing.tsx).
+   The html prefix outranks the widget's own styles, injected after these. */
+@media (max-width: 639px) {
+    html .accessify-trigger[data-position="bottom-right"] {
+        right: 12px;
+        bottom: 12px;
+        width: 40px;
+        height: 40px;
+    }
+    html .accessify-trigger svg {
+        width: 18px;
+        height: 18px;
+    }
+}

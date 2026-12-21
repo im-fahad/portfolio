@@ -52,7 +52,7 @@ function HomeCard({ onSail }: Readonly<{ onSail: (id: IslandId) => void }>) {
             <Title>I build AI products on web and mobile, from the prompt box to the billing page.</Title>
             <p className="mt-3 text-[14px] leading-[1.65] text-ed-ink-2">
                 Senior engineer at IDEEZA, building an agentic AI platform that turns product ideas into hardware
-                designs. Before that: WebRTC, Web3 and accessibility work for teams in Japan, the US and Bangladesh.
+                designs. Before that: WebRTC, Web3, and accessibility work for teams in Japan, the US, and Bangladesh.
             </p>
             <Figures items={stats} />
             <div className="mt-5 flex flex-wrap gap-2">
@@ -94,7 +94,7 @@ function ExperienceCard() {
     return (
         <>
             <p className={eyebrow}>Experience · 2017 – now</p>
-            <Title>8+ years shipping for teams in Japan, the US and Bangladesh.</Title>
+            <Title>8+ years shipping for teams in Japan, the US, and Bangladesh.</Title>
             <ol className="mt-4 divide-y divide-ed-line border-y border-ed-line">
                 {jobs.map((job) => {
                     const first = job.points[0];
@@ -150,7 +150,7 @@ function ContactCard() {
             <Title>Building something with AI? Let&apos;s talk.</Title>
             <p className="mt-3 text-[14px] leading-[1.65] text-ed-ink-2">
                 Email is the best way to reach me. I&apos;m in Dhaka (UTC+6) and have worked with teams in Japan, the
-                US and Bangladesh.
+                US, and Bangladesh.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
                 <a href={`mailto:${person.email}`} className={buttonPrimary}>

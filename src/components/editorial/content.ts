@@ -237,7 +237,7 @@ export const jobs: Job[] = [
             { label: "Quantibly", url: "https://quantibly.com/", text: "led the Vue.js rewrite of a SaaS for 100+ non-profits, through launch." },
             "Mentored 5+ junior engineers through reviews, pairing and architecture decisions.",
         ],
-        tech: ["Vue.js", "Django REST"],
+        tech: ["Vue.js", "Django"],
     },
     {
         company: "Joules Labs",
