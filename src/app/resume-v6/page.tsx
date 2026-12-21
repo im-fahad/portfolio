@@ -163,7 +163,7 @@ const experience: Role[] = [
                 text: "Built sales analytics dashboards, permission-based views, and quote-to-order flows for Irie Co., Ltd.",
             },
         ],
-        tech: ["Next.js", "React", "TypeScript", "GraphQL", "Apollo", "Golang", "Chakra UI", "Tailwind CSS"],
+        tech: ["Next.js", "React", "TypeScript", "GraphQL", "Apollo", "Go", "Chakra UI", "Tailwind CSS"],
     },
     {
         title: "Senior Software Engineer",
@@ -203,7 +203,7 @@ const experience: Role[] = [
             "Mentored 5+ junior engineers through code reviews, pair programming, and architecture decisions.",
             "Built the client admin across the stack in Nuxt.js and Django, with fundraising, reporting, and donor modules.",
         ],
-        tech: ["Vue.js", "Nuxt.js", "Vuex", "Tailwind CSS", "Django REST"],
+        tech: ["Vue.js", "Nuxt.js", "Vuex", "Tailwind CSS", "Django"],
     },
     {
         title: "Software Developer",
