@@ -1,7 +1,7 @@
 "use client"
 import Image from "next/image";
 import Icon from "@mdi/react";
-import { mdiEmailOutline, mdiGithub, mdiGitlab, mdiLinkedin, mdiNpm, mdiOpenInNew, mdiSailBoat } from "@mdi/js";
+import { mdiEmailOutline, mdiGithub, mdiGitlab, mdiLinkedin, mdiLockOutline, mdiNpm, mdiOpenInNew, mdiSailBoat } from "@mdi/js";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { person, stats } from "@/components/editorial/content";
@@ -341,27 +341,23 @@ export default function Landing({ background, spotlight = true, forceDark = fals
 						</div>
 						<div className="z-10 sm:col-span-6">
 							<p className="mb-4 text-lp-ink-2">
-								I&apos;m a Senior Software Engineer with 8+ years shipping production
-								web and mobile apps, now focused on AI products. At IDEEZA I build the
-								user-facing side of an agentic AI platform that turns product ideas
-								into hardware designs: prompt-to-build flows on web (Next.js) and
-								mobile (React Native), live AI job progress over WebSockets, an AI
-								copilot, and usage-based credit billing.
+								Right now I build the user-facing side of IDEEZA, an agentic AI
+								platform that turns product ideas into hardware designs:
+								prompt-to-build flows on web (Next.js) and mobile (React Native), live
+								AI job progress over WebSockets, an AI copilot, and usage-based credit
+								billing.
 								<br />
 								<br />
-								I work agent-first with Claude Code and Cursor, and back that speed
-								with tests: 1,200+ commits co-authored with Claude Code since May 2026,
-								and 900+ Jest tests on the IDEEZA mobile app. On my own time I build
-								native apps the same way, in Swift and Kotlin: OwnDesk, a private
-								remote desktop for Macs, and OwnSpace, a Mac cleaner and file
-								organizer.
+								On my own time I build native apps the same agent-first way, in Swift
+								and Kotlin: OwnDesk, a private remote desktop for Macs, and OwnSpace,
+								a Mac cleaner and file organizer.
 								<br />
 								<br />
 								Before AI, I built WebRTC calling and live streaming, Web3 wallet
 								flows, and WCAG accessibility tooling for teams in Japan, the US, and
-								Bangladesh. I&apos;ve led the rewrite of a SaaS platform through
-								launch, mentored junior engineers, and own features end to end, with
-								hands-on backend experience in Node.js, Laravel, and Django.
+								Bangladesh. I&apos;ve led a SaaS rewrite through launch and mentored
+								junior engineers, and I own features end to end, with hands-on
+								backend experience in Node.js, Laravel, and Django.
 							</p>
 							{/* The same figures as the editorial page, from resume v6. */}
 							<dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-lp-ink-1/10 pt-8 sm:grid-cols-4">
@@ -391,7 +387,7 @@ export default function Landing({ background, spotlight = true, forceDark = fals
 										company: "IDEEZA",
 										role: "Senior Software Engineer",
 										duration: "2025 – present",
-										desc: "Agentic AI platform with 10,000+ active users that turns product ideas into hardware designs (circuits, 3D models, code) and secures the IP on-chain. Built the prompt-to-build flow end to end on web and mobile, in six languages; real-time AI job tracking over WebSockets (live progress, queue position, cancel and refund, retry, resume after reload); the mobile AI Copilot with voice input; usage-based AI credit billing with an admin pricing tool; and AI video and audio generation with HLS playback. Ships agent-first with Claude Code (1,200+ co-authored commits since May 2026), backed by 900+ mobile Jest tests. Also shipped WalletConnect wallet integration and an NFT marketplace.",
+										desc: "Web and mobile apps for an agentic AI platform with 10,000+ active users. Built the prompt-to-build flow in six languages, real-time AI job tracking over WebSockets (live progress, cancel and refund, resume after reload), the mobile AI Copilot with voice input, usage-based credit billing, AI video generation with HLS playback, and WalletConnect with an NFT marketplace. Works agent-first with Claude Code (1,200+ co-authored commits since May 2026), backed by 900+ mobile Jest tests.",
 										skills: [
 											"Next.js",
 											"React Native",
@@ -450,13 +446,13 @@ export default function Landing({ background, spotlight = true, forceDark = fals
 										company: "Joules Labs",
 										role: "Software Developer",
 										duration: "2018 – 2022",
-										desc: "Built Crowdfundly, a multi-tenant crowdfunding SaaS in Nuxt.js serving 10,000+ active clients, including the admin panel and a reusable component library, on Laravel REST APIs. Shipped a companion WordPress plugin with the plugin team, extending the SaaS to 1,000+ WordPress sites. Collaborated with the UI team on design system specs.",
+										desc: "Built Crowdfundly, a multi-tenant crowdfunding SaaS in Nuxt.js serving 10,000+ active clients, including the admin panel and a reusable component library, on Laravel REST APIs. Shipped a companion WordPress plugin with the plugin team, extending the SaaS to 1,000+ WordPress sites.",
 										skills: [
 											"Nuxt.js",
 											"Vuex",
 											"Tailwind CSS",
 											"Laravel",
-											"WordPress Plugin",
+											"WordPress",
 										],
 									},
 									{
@@ -464,10 +460,10 @@ export default function Landing({ background, spotlight = true, forceDark = fals
 										company: "Kodeeo",
 										role: "Web Developer",
 										duration: "2017 – 2018",
-										desc: "Started my professional career building the company branding site. Collaborated with the PHP/Laravel backend team, picking up API integration patterns and backend fundamentals. Completed an internship that transitioned into a full role, shipping client-facing pages under real deadlines.",
+										desc: "Coded client marketing and product pages with HTML, SCSS, and JavaScript, integrating PHP/Laravel REST APIs.",
 										skills: [
 											"JavaScript",
-											"Vue",
+											"Vue.js",
 											"SCSS",
 											"Bootstrap",
 											"Laravel",
@@ -552,7 +548,7 @@ export default function Landing({ background, spotlight = true, forceDark = fals
 										href: "https://ideeza.com/",
 										label: "IDEEZA",
 										title: "IDEEZA Platform",
-										desc: "Agentic AI platform with 10,000+ active users that turns product ideas into hardware designs (circuits, 3D models, code) and secures the IP on-chain. Built the prompt-to-build flow on web and mobile, with results in an interactive 3D viewer, live AI job progress over WebSockets, the mobile AI Copilot, and usage-based credit billing.",
+										desc: "Turns a product idea into a hardware design (circuits, 3D models, and code), shown in an interactive 3D viewer, with the IP secured on-chain. The web app is Next.js, the mobile app React Native.",
 										skills: [
 											"Next.js",
 											"React Native",
@@ -565,12 +561,12 @@ export default function Landing({ background, spotlight = true, forceDark = fals
 									},
 									// Figures as in editorial/content.ts: OwnDesk 0.5.0 has 333 unit
 									// tests plus 5 UI tests, all its commits co-authored with Claude
-									// Code; OwnSpace 0.1.0 has 54 tests.
+									// Code.
 									{
 										href: "https://github.com/im-fahad/OwnDesk",
 										label: "Open source",
 										title: "OwnDesk",
-										desc: "Private remote desktop for your own Macs, from another Mac, an Android phone, or an iPhone, with no account, cloud, or open ports. Sessions are end-to-end encrypted over WebRTC. Version 0.5 adds picking any of a Mac's displays, dragging windows from a phone, and a key bar for the keys a phone lacks, beside an SSH terminal and clipboard sync. Built agent-first with Claude Code, with 330+ automated tests.",
+										desc: "Private remote desktop for your own Macs, from another Mac, an Android phone, or an iPhone, with no account, cloud, or open ports. Sessions are end-to-end encrypted over WebRTC: pick any of a Mac's displays, drag windows from a phone, open an SSH terminal, or sync the clipboard. Built agent-first with Claude Code, with 330+ automated tests.",
 										skills: ["Swift", "Kotlin", "TypeScript", "WebRTC", "SSH"],
 										img: "/images/owndesk.png",
 										links: [
@@ -581,7 +577,7 @@ export default function Landing({ background, spotlight = true, forceDark = fals
 										href: "https://github.com/im-fahad/OwnSpace",
 										label: "Open source",
 										title: "OwnSpace",
-										desc: "Free, offline Mac cleaner and file organizer. Smart Scan finds caches, logs, and Xcode and package-manager leftovers, and counts only the space you really get back; everything goes to the Trash first, and History can put it back. It also finds duplicates and files photos by date, source, or the people in them, using Apple's Vision on the Mac. 54 automated tests.",
+										desc: "Free, offline Mac cleaner and file organizer. Smart Scan finds caches, logs, and Xcode and package-manager leftovers, and counts only the space you really get back; everything goes to the Trash first, and History can put it back. It also finds duplicates and files photos by date, source, or the people in them, using Apple's Vision on the Mac.",
 										skills: ["Swift", "SwiftUI", "AppKit", "Vision"],
 										img: "/images/ownspace.png",
 										links: [
@@ -592,43 +588,56 @@ export default function Landing({ background, spotlight = true, forceDark = fals
 										href: "https://tradersconnect.com/",
 										label: "Freelance",
 										title: "Traders Connect",
-										desc: "Redesigned the full trading-management UI — copy-trading dashboard, performance analytics, and broker comparison. Integrated real-time account data and execution flows via updated REST APIs. Improved page load performance by optimizing component rendering and reducing unnecessary re-fetches.",
+										desc: "Copy-trading platform: redesigned the trading dashboard, performance analytics, and broker comparison, wired to real-time account data and trade execution over REST APIs.",
 										skills: ["Next.js", "TypeScript", "Tailwind CSS"],
 										img: "/images/treders_connect.png",
 									},
 									{
-										href: "https://webaccess.ai/",
+										href: "https://crisscrossconnex.co.jp/",
+										label: "Revo Interactive · STEAH Inc.",
+										title: "CrissCrossConneX",
+										desc: "Members-only network for the global trade and logistics industry, with 1,300+ verified members in 120+ countries and a UI in 10 languages. Built features across the React customer and admin apps and the Go GraphQL API: real-time messaging over GraphQL subscriptions, events, news, member invitations, and membership approvals.",
+										skills: ["React", "TypeScript", "GraphQL", "WebSocket", "Golang", "Chakra UI"],
+										img: "/images/crisscrossconnex.png",
+									},
+									// The ENEOS Dry Ice System is a private client portal; only its
+									// sign-in page is public, so it also has no href.
+									{
+										label: "Revo Interactive · STEAH Inc.",
+										title: "ENEOS Dry Ice System",
+										desc: "B2B ordering system for ENEOS's dry ice and liquid CO2 business in Japan, covering orders, container pickups, invoices, and delivery slips, with a separate portal for ENEOS staff, buyers, customers, suppliers, and shipping companies. Delivered it in Next.js on a Go GraphQL API, with role-based access and order fulfillment wired to logistics and ERP systems.",
+										skills: ["Next.js", "TypeScript", "GraphQL", "Apollo", "Golang", "Tailwind CSS"],
+										img: "/images/eneos.png",
+									},
+									// iBOARD (repo: irie-sales-management) sits behind a login, so no href.
+									// Its thumbnail is the analytics screen run locally against invented demo data.
+									{
+										label: "Revo Interactive · STEAH Inc.",
+										title: "iBOARD",
+										desc: "Sales management system for Irie Co., Ltd. in Japan, from quotes, orders, and purchase orders through invoicing, payments, inventory, and an accounting export, with approvals and per-employee permissions. Built sales analytics dashboards, permission-based screens, and order flows from quotations in Next.js on a Go GraphQL API.",
+										skills: ["Next.js", "TypeScript", "GraphQL", "Apollo", "Golang", "Chakra UI"],
+										img: "/images/iboard.png",
+									},
+									// Webaccess, Pintoe and Sentinel EP are client projects hosted privately,
+									// so they have no href and their titles render without a link.
+									{
 										label: "UMR Labs",
 										title: "Webaccess",
-										desc: "Built a WCAG/ADA-compliant accessibility plugin in vanilla JavaScript — drop-in compatible with any host site. Designed reusable Next.js component library and integrated Laravel REST APIs with Next-Auth.",
-										skills: [
-											"Next.js",
-											"TypeScript",
-											"Tailwind CSS",
-											"Laravel",
-										],
+										desc: "Web accessibility service that helps sites meet WCAG and ADA rules in the EU and US. Led it from start to finish through two versions: a vanilla JavaScript plugin that drops into any site, and the Next.js web app and component library on Laravel REST APIs.",
+										skills: ["JavaScript", "Next.js", "TypeScript", "Tailwind CSS", "Laravel"],
 										img: "/images/webaccess.png",
 									},
 									{
-										href: "http://178.128.209.181/",
 										label: "UMR Labs",
 										title: "Pintoe",
-										desc: "Delivered real-time audio/video calling and live streaming using WebRTC from scratch. Implemented WebSocket-driven live chat and PayPal checkout for premium plan upgrades.",
-										skills: [
-											"Next.js",
-											"TypeScript",
-											"Redux",
-											"WebRTC",
-											"WebSocket",
-											"Tailwind CSS",
-										],
+										desc: "Social media platform for web and mobile, with free and premium plans. Led development on both through two versions, and built WebRTC audio and video calls and live streaming from scratch, plus WebSocket chat and PayPal upgrades to premium.",
+										skills: ["Next.js", "TypeScript", "Redux", "WebRTC", "WebSocket", "Tailwind CSS"],
 										img: "/images/pintoe.png",
 									},
 									{
-										href: "https://sentinelepgroup.com/",
 										label: "UMR Labs",
 										title: "Sentinel EP",
-										desc: "Architected the Vue.js + Tailwind CSS frontend from scratch and integrated it with a Laravel Blade backend for a security services platform.",
+										desc: "On-demand executive protection and security service with web and mobile apps. As lead engineer, guided the team and architected the Vue.js and Tailwind CSS frontend from scratch on a Laravel Blade backend.",
 										skills: ["Vue.js", "Vuex", "Tailwind CSS", "Laravel"],
 										img: "/images/sentinel.png",
 									},
@@ -636,29 +645,23 @@ export default function Landing({ background, spotlight = true, forceDark = fals
 										href: "https://quantibly.com/",
 										label: "iQuantile",
 										title: "Quantibly",
-										desc: "Led the end-to-end Vue.js rewrite of a SaaS platform for 100+ non-profit clients, from planning through launch. Mentored 5+ junior engineers and integrated Django REST APIs for the fundraising, financial reporting, and donor engagement modules.",
-										skills: ["Vue.js", "Vuex", "Tailwind CSS", "Django"],
+										desc: "Impact-data platform for nonprofits and NGOs: governance, people, finance, programs, fundraising, and partnerships in one place, with real-time reports for boards and funders. Led the Vue.js rewrite of the web app and built the client admin across the stack, in Nuxt.js and Django.",
+										skills: ["Vue.js", "Nuxt.js", "Vuex", "Tailwind CSS", "Django"],
 										img: "/images/quantibly.png",
 									},
 									{
 										href: "https://crowdfundly.com/",
 										label: "Joules Labs",
 										title: "Crowdfundly",
-										desc: "Built a multi-tenant crowdfunding SaaS in Nuxt.js serving 10,000+ active clients, including the admin panel and a reusable component library. Shipped a companion WordPress plugin extending the SaaS to 1,000+ WordPress sites.",
-										skills: [
-											"Nuxt.js",
-											"Vuex",
-											"Tailwind CSS",
-											"Laravel",
-											"WordPress Plugin",
-										],
+										desc: "Crowdfunding SaaS that lets any organization launch its own branded fundraising platform, with campaigns, team roles, escrow and payouts, and Stripe and PayPal. Worked across the stack: the Nuxt.js app and component library, the SaaS admin in Nuxt.js and Laravel, and the WordPress plugin that turns any site into a fundraising page.",
+										skills: ["Nuxt.js", "Vuex", "Tailwind CSS", "Laravel", "WordPress"],
 										img: "/images/crowdfundly.png",
 									},
 									{
 										href: "https://www.aiornot.com/",
 										label: "Freelance",
 										title: "AI or NOT",
-										desc: "AI-generated content detection SaaS: launched the PayPal premium subscription flow, added CSV report export, and fixed critical bugs across the React codebase.",
+										desc: "AI-generated content detection SaaS: launched the PayPal premium subscription flow and added CSV report export.",
 										skills: [
 											"Next.js",
 											"TypeScript",
@@ -675,14 +678,6 @@ export default function Landing({ background, spotlight = true, forceDark = fals
 										skills: ["Next.js", "TypeScript", "AWS Amplify"],
 										img: "/images/floatpic.png",
 									},
-									{
-										href: "https://keeno.app/",
-										label: "Freelance",
-										title: "Keeno",
-										desc: "Built the eCommerce storefront in HTML/SCSS and converted it into reusable Laravel Blade templates. Ensured cross-browser compatibility and pixel-perfect implementation from Figma designs.",
-										skills: ["JavaScript", "jQuery", "SCSS", "Laravel"],
-										img: "/images/keeno.png",
-									},
 								].map((project) => (
 									<li
 										key={project.title}
@@ -695,24 +690,37 @@ export default function Landing({ background, spotlight = true, forceDark = fals
 													{project.label}
 												</p>
 												<h3>
-													<Link
-														className={`${linkTitle} group/link`}
-														href={project.href}
-														target="_blank"
-														rel="noreferrer noopener"
-														aria-label={`${project.title} (opens in a new tab)`}
-													>
-														<span className="absolute -inset-x-4 -inset-y-2.5 hidden rounded md:-inset-x-6 md:-inset-y-4 lg:block" />
-														<span>
+													{project.href ? (
+														<Link
+															className={`${linkTitle} group/link`}
+															href={project.href}
+															target="_blank"
+															rel="noreferrer noopener"
+															aria-label={`${project.title} (opens in a new tab)`}
+														>
+															<span className="absolute -inset-x-4 -inset-y-2.5 hidden rounded md:-inset-x-6 md:-inset-y-4 lg:block" />
+															<span>
+																{project.title}
+																<span className="inline-block">
+																	<Icon
+																		path={mdiOpenInNew}
+																		className={linkIcon}
+																	/>
+																</span>
+															</span>
+														</Link>
+													) : (
+														<span className="inline-flex items-baseline font-medium leading-tight text-lp-ink-1 text-base">
 															{project.title}
-															<span className="inline-block">
+															<span className="inline-block" title="Client project, privately hosted">
 																<Icon
-																	path={mdiOpenInNew}
-																	className={linkIcon}
+																	path={mdiLockOutline}
+																	className="ml-1.5 inline-block h-3.5 w-3.5 shrink-0 translate-y-px text-lp-muted"
 																/>
 															</span>
+															<span className="sr-only"> (client project, privately hosted)</span>
 														</span>
-													</Link>
+													)}
 												</h3>
 												<p className={itemDesc}>{project.desc}</p>
 												{project.links && <ExtraLinks links={project.links} />}
@@ -760,12 +768,18 @@ export default function Landing({ background, spotlight = true, forceDark = fals
 								{[
 									{
 										year: "2026",
+										href: "https://al-fahad.medium.com/i-built-a-remote-desktop-for-my-macs-with-no-account-no-cloud-and-no-open-ports-fc4d43b020d2",
+										title: "I built a remote desktop for my Macs with no account, no cloud and no open ports",
+										img: "/images/owndesk.png",
+									},
+									{
+										year: "2026",
 										href: "https://al-fahad.medium.com/accessify-a-free-open-source-accessibility-widget-for-the-modern-web-960e52d4bdae",
 										title: "Accessify — a free, open-source accessibility widget for the modern web",
 										img: "/images/accessify.png",
 									},
 									{
-										year: "2025",
+										year: "2026",
 										href: "https://al-fahad.medium.com/i-shipped-a-video-player-to-npm-twice-5bf8b580a0a0",
 										title: "I shipped a video player to npm twice",
 										img: "/images/video-player.png",
@@ -775,12 +789,6 @@ export default function Landing({ background, spotlight = true, forceDark = fals
 										href: "https://al-fahad.medium.com/implementing-user-authentication-in-next-js-14-using-authjs-credentials-rest-api-f77c9547938e",
 										title: "Implementing user authentication in Next.js 14 using Auth.js credentials & REST API",
 										img: "/images/authjs-md.png",
-									},
-									{
-										year: "2021",
-										href: "https://medium.com/@al-fahad/change-website-brand-color-dynamically-6cb19071536b",
-										title: "Change website brand color dynamically",
-										img: "/images/website-color-md.png",
 									},
 								].map((post) => (
 									<li
