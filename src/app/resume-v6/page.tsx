@@ -20,7 +20,24 @@
 // Resume v4 and v5 are left unchanged.
 
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import PrintButton from "./PrintButton";
+
+// Static Inter from the official 4.1 release (SIL OFL, fonts/LICENSE.txt), in
+// the weights this page uses. The site-wide Inter from Google Fonts is a
+// variable font, which Chrome writes into PDFs as Type 3 glyphs with no font
+// name: macOS Preview, and parsers like it, then pull the text out broken
+// mid-word ("Sof tware", "Prod u c ts"). Static files embed as a normal font.
+const inter = localFont({
+    src: [
+        { path: "./fonts/Inter-Regular.woff2", weight: "400", style: "normal" },
+        { path: "./fonts/Inter-Italic.woff2", weight: "400", style: "italic" },
+        { path: "./fonts/Inter-Medium.woff2", weight: "500", style: "normal" },
+        { path: "./fonts/Inter-SemiBold.woff2", weight: "600", style: "normal" },
+        { path: "./fonts/Inter-Bold.woff2", weight: "700", style: "normal" },
+    ],
+    display: "swap",
+});
 
 // Chrome uses the page title as the default file name when saving to PDF.
 export const metadata: Metadata = {
@@ -77,11 +94,10 @@ const links = [
 
 const summary =
     "Senior Software Engineer with 8+ years shipping production web and mobile apps, now focused on AI " +
-    "products. Builds the user-facing side of an agentic AI platform that turns product ideas into " +
-    "hardware designs: prompt-to-build flows on web (Next.js) and mobile (React Native), live AI job " +
-    "progress over WebSockets, an AI copilot, and usage-based credit billing. Works agent-first with " +
-    "Claude Code and Cursor, backed by tests. Earlier: WebRTC, Web3, and WCAG accessibility for teams " +
-    "in Japan, the US, and Bangladesh.";
+    "products. Builds the user-facing side of an agentic AI platform with 10,000+ active users, on Next.js " +
+    "and React Native: prompt-to-build flows, live AI job progress, an AI copilot, and credit billing. " +
+    "Works agent-first with Claude Code and Cursor, backed by tests. Earlier: WebRTC, Web3, and WCAG " +
+    "accessibility for teams in Japan, the US, and Bangladesh.";
 
 // ─── Data: skills ─────────────────────────────────────────────────────────────
 const skills: { group: string; items: string[] }[] = [
@@ -310,7 +326,7 @@ const printCss = `
 // The global base layer makes headings and links white and paragraphs light,
 // so every text element below sets its own color and weight.
 // A4 width on desktop; full width with smaller padding on phones. Print ignores both.
-const sheet = "mx-auto w-full max-w-[21cm] bg-white px-5 pt-8 pb-24 sm:px-[14mm] sm:py-[12mm] font-Inter text-[12.5px] font-normal leading-[1.45] text-gray-800 shadow-2xl print:max-w-none print:w-auto print:p-0 print:shadow-none";
+const sheet = "mx-auto w-full max-w-[21cm] bg-white px-5 pt-8 pb-24 sm:px-[14mm] sm:py-[12mm] text-[12.5px] font-normal leading-[1.45] text-gray-800 shadow-2xl print:max-w-none print:w-auto print:p-0 print:shadow-none";
 const sectionTitle = "mt-5 mb-2 border-b border-gray-300 pb-1 text-[12.5px] font-bold uppercase text-primary-900 break-after-avoid";
 const link = "text-secondary-700 hover:underline focus-visible:underline focus-visible:outline-none";
 // Teal is kept for links that are only links (header contacts, "Live demo").
@@ -355,10 +371,12 @@ const renderBullet = (bullet: Bullet, key: number) => (
     </li>
 );
 
-// Unlike v5, a long role may run onto the next page, so page 1 has no gap; the
-// title (and context line) stays with the first bullet, and no bullet is split.
+// Unlike v5, a long role (5+ bullets) may run onto the next page, so page 1 has
+// no big gap; its title (and context line) stays with the first bullet, and no
+// bullet is split. A short role moves to the next page whole, so a recruiter
+// never meets bullets cut off from their company.
 const renderRole = (role: Role, key: number) => (
-    <article key={key} className="mb-3.5 last:mb-0">
+    <article key={key} className={`mb-3.5 last:mb-0 ${role.bullets.length <= 4 ? "break-inside-avoid" : ""}`}>
         <div className="flex items-baseline justify-between gap-4 break-after-avoid">
             <h3 className="text-[13px] font-semibold text-gray-900">
                 {role.title}
@@ -380,7 +398,7 @@ const renderRole = (role: Role, key: number) => (
 // ─── Page ─────────────────────────────────────────────────────────────────────
 export default function ResumeV6() {
     return (
-        <div className="min-h-screen bg-primary-900 sm:py-10 print:min-h-0 print:bg-white print:py-0">
+        <div className={`${inter.className} min-h-screen bg-primary-900 sm:py-10 print:min-h-0 print:bg-white print:py-0`}>
             <style dangerouslySetInnerHTML={{ __html: printCss }} />
             <PrintButton />
 
